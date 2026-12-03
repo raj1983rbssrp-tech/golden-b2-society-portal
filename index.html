@@ -137,13 +137,13 @@ async function loadFlats(){
  if(!data||data.length===0){msg.textContent="कोई Flat नहीं मिला।";return;}
 
  const floors=[
-  {name:"1st Floor",start:101,end:124},
-  {name:"2nd Floor",start:201,end:224},
-  {name:"3rd Floor",start:301,end:324},
-  {name:"4th Floor",start:401,end:424},
-  {name:"5th Floor",start:501,end:524},
-  {name:"6th Floor",start:601,end:624}
- ];
+  {name:"1st Floor",start:1,end:24},
+  {name:"2nd Floor",start:25,end:48},
+  {name:"3rd Floor",start:49,end:72},
+  {name:"4th Floor",start:73,end:96},
+  {name:"5th Floor",start:97,end:120},
+  {name:"6th Floor",start:121,end:144}
+];
 
  floors.forEach(floor=>{
   const heading=document.createElement("h3");
@@ -160,7 +160,7 @@ async function loadFlats(){
   const tbody=document.createElement("tbody");
 
   for(let no=floor.start;no<=floor.end;no++){
-   const flat=data.find(item=>Number(item.flat_no)===no);
+   const flat=data.find(item=>item.flat_no==="B2-"+String(no).padStart(3,"0"));
    
   if(!flat) {
   msg.textContent = "Database में Flat " + no + " नहीं मिला।";
