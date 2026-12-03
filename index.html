@@ -1,12 +1,13 @@
-const SUPABASE_URL = "https://xlyhzsfdbbgffjuqppsh.supabase.co"
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Golden B2 Society Portal</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 body{font-family:Arial;background:#f1f5f9;margin:0;color:#172033}
 header{background:#123c32;color:white;padding:22px;text-align:center}
@@ -15,68 +16,208 @@ main{max-width:650px;margin:30px auto;padding:20px}
 input,button{width:100%;box-sizing:border-box;padding:13px;margin:8px 0;border:1px solid #ccd3d8;border-radius:7px;font-size:16px}
 button{background:#176b50;color:white;border:0;cursor:pointer}
 h2{color:#176b50}
-#dashboard{display:none}
-#message{color:#b42318}
+#dashboard,#resetBox{display:none}
+#message,#resetMessage{color:#b42318}
 table{width:100%;border-collapse:collapse}
 td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>Golden B2 Society Portal</h1>
 <p>Society Maintenance & Water Management</p>
 </header>
+
 <main>
+
 <section class="card" id="login">
 <h2>Admin / Staff Login</h2>
 <input id="email" type="email" placeholder="Login Email">
 <input id="password" type="password" placeholder="Password">
+
 <button onclick="loginUser()">Login</button>
+<button onclick="forgotPassword()">Forgot Password?</button>
+
 <p id="message"></p>
+</section>
+
+<section class="card" id="resetBox">
+<h2>नया Password बनाएँ</h2>
+<p>अपना नया Password दो बार डालें।</p>
+
+<input id="newPassword" type="password" placeholder="New Password">
+<input id="confirmPassword" type="password" placeholder="Confirm Password">
+
+<button onclick="updatePassword()">Update Password</button>
+<p id="resetMessage"></p>
 </section>
 
 <section class="card" id="dashboard">
 <h2>Welcome to Golden B2</h2>
 <p id="userInfo"></p>
+
 <button onclick="loadFlats()">Flat List देखें</button>
 <div id="flatList"></div>
+
 <button onclick="logoutUser()">Logout</button>
 </section>
+
 </main>
 
 <script>
-const SUPABASE_URL = "YAHAN_SUPABASE_PROJECT_URL";
-const SUPABASE_KEY = "YAHAN_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_URL =
+"https://xlyhzsfdbbgffjuqppsh.supabase.co";
 
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_KEY =
+"sb_publishable_tAoAv2i266hNwwtsOE8QAQ_9IWvPvc9";
 
+const db = supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+// LOGIN
 async function loginUser(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const msg=document.getElementById("message");
- msg.textContent="Login हो रहा है...";
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){msg.textContent=error.message;return;}
- document.getElementById("login").style.display="none";
- document.getElementById("dashboard").style.display="block";
- document.getElementById("userInfo").textContent="Login सफल हुआ";
+
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const msg=document.getElementById("message");
+
+msg.textContent="Login हो रहा है...";
+
+const {data,error}=await db.auth.signInWithPassword({
+email,password
+});
+
+if(error){
+msg.textContent=error.message;
+return;
 }
 
+showDashboard(data.user);
+}
+
+// FORGOT PASSWORD
+async function forgotPassword(){
+
+const email=document.getElementById("email").value.trim();
+const msg=document.getElementById("message");
+
+if(!email){
+msg.textContent="पहले अपना Email डालें।";
+return;
+}
+
+msg.textContent="Recovery Email भेजा जा रहा है...";
+
+const {error}=await db.auth.resetPasswordForEmail(email,{
+redirectTo:window.location.origin
+});
+
+if(error){
+msg.textContent=error.message;
+return;
+}
+
+msg.textContent="Recovery Email भेज दिया गया है। Gmail चेक करें।";
+}
+
+// PASSWORD RECOVERY EVENT
+db.auth.onAuthStateChange((event,session)=>{
+
+if(event==="PASSWORD_RECOVERY"){
+document.getElementById("login").style.display="none";
+document.getElementById("dashboard").style.display="none";
+document.getElementById("resetBox").style.display="block";
+}
+
+});
+
+// UPDATE PASSWORD
+async function updatePassword(){
+
+const p1=document.getElementById("newPassword").value;
+const p2=document.getElementById("confirmPassword").value;
+const msg=document.getElementById("resetMessage");
+
+if(p1.length<6){
+msg.textContent="Password कम से कम 6 अक्षर का होना चाहिए।";
+return;
+}
+
+if(p1!==p2){
+msg.textContent="दोनों Password एक जैसे नहीं हैं।";
+return;
+}
+
+msg.textContent="Password Update हो रहा है...";
+
+const {data,error}=await db.auth.updateUser({
+password:p1
+});
+
+if(error){
+msg.textContent=error.message;
+return;
+}
+
+msg.style.color="green";
+msg.textContent="Password सफलतापूर्वक बदल गया। अब Login करें।";
+
+await db.auth.signOut();
+
+setTimeout(()=>{
+document.getElementById("resetBox").style.display="none";
+document.getElementById("login").style.display="block";
+},2000);
+
+}
+
+// DASHBOARD
+function showDashboard(user){
+
+document.getElementById("login").style.display="none";
+document.getElementById("resetBox").style.display="none";
+document.getElementById("dashboard").style.display="block";
+
+document.getElementById("userInfo").textContent=
+"Login: "+user.email;
+}
+
+// FLAT LIST
 async function loadFlats(){
- const area=document.getElementById("flatList");
- area.textContent="Flats लोड हो रहे हैं...";
- const {data,error}=await db.from("flats").select("*").order("flat_no");
- if(error){area.textContent="Flat List Error: "+error.message;return;}
- let html="<table><tr><th>Flat No.</th></tr>";
- data.forEach(f=>{html+="<tr><td>"+f.flat_no+"</td></tr>";});
- html+="</table>";
- area.innerHTML=html;
+
+const area=document.getElementById("flatList");
+area.textContent="Flats लोड हो रहे हैं...";
+
+const {data,error}=await db
+.from("flats")
+.select("*")
+.order("flat_no");
+
+if(error){
+area.textContent="Flat List Error: "+error.message;
+return;
 }
 
-async function logoutUser(){
- await db.auth.signOut();
- location.reload();
+let html="<table><tr><th>Flat No.</th></tr>";
+
+data.forEach(f=>{
+html+="<tr><td>"+f.flat_no+"</td></tr>";
+});
+
+html+="</table>";
+area.innerHTML=html;
 }
+
+// LOGOUT
+async function logoutUser(){
+await db.auth.signOut();
+location.reload();
+}
+
 </script>
 </body>
 </html>
