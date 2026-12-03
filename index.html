@@ -175,7 +175,8 @@ function cell(el){
 }
 
 const flatNo=document.createElement("strong");
-flatNo.textContent=no;
+const displayFlatNo=Math.floor((no-1)/24+1)*100+((no-1)%24+1);
+flatNo.textContent=displayFlatNo;
 cell(flatNo);
 
    const owner=document.createElement("input");
