@@ -161,31 +161,22 @@ async function loadFlats(){
 
   for(let no=floor.start;no<=floor.end;no++){
    const flat=data.find(item=>Number(item.flat_no)===no);
-   if(!flat) {
-  const tr=document.createElement("tr");
-  const td=document.createElement("td");
-  td.textContent=no;
-  tr.appendChild(td);
-
-  for(let i=0;i<4;i++){
-    const cell=document.createElement("td");
-    if(i===0){
-      const input=document.createElement("input");
-      input.placeholder="Owner Name";
-      cell.appendChild(input);
-    }
-    tr.appendChild(cell);
-  }
-  tbody.appendChild(tr);
+   
+  if(!flat) {
+  msg.textContent = "Database में Flat " + no + " नहीं मिला।";
   continue;
 }
 
-   const tr=document.createElement("tr");
-   function cell(el){const td=document.createElement("td");td.appendChild(el);tr.appendChild(td);}
+const tr=document.createElement("tr");
+function cell(el){
+  const td=document.createElement("td");
+  td.appendChild(el);
+  tr.appendChild(td);
+}
 
-   const flatNo=document.createElement("strong");
-   flatNo.textContent=flat.flat_no;
-   cell(flatNo);
+const flatNo=document.createElement("strong");
+flatNo.textContent=no;
+cell(flatNo);
 
    const owner=document.createElement("input");
    owner.placeholder="Owner Name";
