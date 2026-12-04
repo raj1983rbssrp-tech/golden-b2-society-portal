@@ -706,6 +706,59 @@ async function savePayment(){
   msg.textContent="Error: "+error.message;
  }
 }
+ function openExpenses(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="none";
+ document.getElementById("historySection").style.display="none";
+ document.getElementById("expensesSection").style.display="block";
+
+ document.getElementById("expenseDate").value =
+ new Date().toISOString().slice(0,10);
+}
+
+async function saveExpense(){
+ const msg=document.getElementById("expenseMessage");
+ const date=document.getElementById("expenseDate").value;
+ const description=document.getElementById("expenseDescription").value.trim();
+ const category=document.getElementById("expenseCategory").value;
+ const amount=Number(document.getElementById("expenseAmount").value);
+
+ if(!date || !description || !category || !amount || amount<=0){
+  msg.style.color="red";
+  msg.textContent="कृपया सभी जानकारी सही भरें।";
+  return;
+ }
+
+ const button=document.querySelector("#expensesSection button");
+ button.disabled=true;
+ button.textContent="Saving...";
+
+ try{
+  const {error}=await db.from("society_expenses").insert({
+   expense_date:date,
+   description:description,
+   expense_category:category,
+   amount:amount
+  });
+
+  if(error) throw error;
+
+  msg.style.color="green";
+  msg.textContent="खर्च सफलतापूर्वक सेव हो गया।";
+
+  document.getElementById("expenseDescription").value="";
+  document.getElementById("expenseCategory").value="";
+  document.getElementById("expenseAmount").value="";
+
+ }catch(error){
+  msg.style.color="red";
+  msg.textContent="Save Error: "+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="Save Expense – खर्च सेव करें";
+ }
+}
 async function logoutUser(){
  await db.auth.signOut();
  location.reload();
