@@ -24,6 +24,20 @@ td input,td select{width:100%;min-width:110px}
 .save{background:#176b50;padding:9px 15px}
 .small{color:#64748b;font-size:13px}
 .floor-title{background:#e8f3ee;padding:13px;border-radius:8px;margin-top:22px}
+ @media print{
+ body{background:white}
+ body *{visibility:hidden}
+ #receiptBox,#receiptBox *{visibility:visible}
+ #receiptBox{
+  display:block!important;
+  position:absolute;
+  left:0;
+  top:0;
+  width:90%;
+  box-shadow:none;
+ }
+ #receiptBox button{display:none}
+}
 </style>
 </head>
 <body>
