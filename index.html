@@ -836,6 +836,101 @@ async function saveExpense(){
  box.innerHTML=html;
  totalBox.textContent="कुल खर्च: ₹"+total.toFixed(2);
 }
+ function openMonthlySummary(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="none";
+ document.getElementById("historySection").style.display="none";
+ document.getElementById("expensesSection").style.display="none";
+ document.getElementById("monthlySummarySection").style.display="block";
+
+ loadMonthlySummary();
+}
+
+async function loadMonthlySummary(){
+ const msg=document.getElementById("monthlySummaryMessage");
+ const result=document.getElementById("monthlySummaryResult");
+
+ const year=Number(document.getElementById("summaryYear").value);
+ const month=document.getElementById("summaryMonth").value;
+
+ const actualYear=Number(month)>=4 ? year : year+1;
+ const chargeMonth=actualYear+"-"+month+"-01";
+
+ msg.textContent="हिसाब लोड हो रहा है...";
+ result.innerHTML="";
+
+ try{
+  const [bills,payments,expenses]=await Promise.all([
+   db.from("society_monthly_charges")
+    .select("charge_type,charge_amount")
+    .eq("charge_month",chargeMonth),
+
+   db.from("society_payments")
+    .select("charge_type,amount")
+    .eq("charge_month",chargeMonth),
+
+   db.from("society_expenses")
+    .select("amount")
+    .gte("expense_date",chargeMonth)
+    .lt("expense_date",actualYear+"-"+String(Number(month)+1).padStart(2,"0")+"-01")
+  ]);
+
+  if(bills.error) throw bills.error;
+  if(payments.error) throw payments.error;
+  if(expenses.error) throw expenses.error;
+
+  const total=(items,field,type)=>{
+   return items
+    .filter(x=>x.charge_type===type)
+    .reduce((sum,x)=>sum+Number(x[field]||0),0);
+  };
+
+  const maintenanceDue=total(bills.data,"charge_amount","maintenance");
+  const waterDue=total(bills.data,"charge_amount","water");
+
+  const maintenancePaid=total(payments.data,"amount","maintenance");
+  const waterPaid=total(payments.data,"amount","water");
+
+  const totalExpenses=expenses.data.reduce(
+   (sum,x)=>sum+Number(x.amount||0),0
+  );
+
+  const totalDue=maintenanceDue+waterDue;
+  const totalPaid=maintenancePaid+waterPaid;
+  const balance=totalDue-totalPaid;
+
+  result.innerHTML=`
+   <h3>${chargeMonth} का हिसाब</h3>
+   <table border="1" cellpadding="8">
+    <tr><th>विवरण</th><th>बिल राशि</th><th>जमा राशि</th><th>बकाया</th></tr>
+    <tr>
+     <td>Maintenance</td>
+     <td>₹${maintenanceDue.toFixed(2)}</td>
+     <td>₹${maintenancePaid.toFixed(2)}</td>
+     <td>₹${(maintenanceDue-maintenancePaid).toFixed(2)}</td>
+    </tr>
+    <tr>
+     <td>Water</td>
+     <td>₹${waterDue.toFixed(2)}</td>
+     <td>₹${waterPaid.toFixed(2)}</td>
+     <td>₹${(waterDue-waterPaid).toFixed(2)}</td>
+    </tr>
+   </table>
+
+   <h3>कुल बिल: ₹${totalDue.toFixed(2)}</h3>
+   <h3>कुल जमा: ₹${totalPaid.toFixed(2)}</h3>
+   <h3>कुल बकाया: ₹${balance.toFixed(2)}</h3>
+   <h3>कुल खर्च: ₹${totalExpenses.toFixed(2)}</h3>
+   <h3>जमा राशि में से खर्च घटाने पर: ₹${(totalPaid-totalExpenses).toFixed(2)}</h3>
+  `;
+
+  msg.textContent="Monthly Summary तैयार है।";
+
+ }catch(error){
+  msg.textContent="Error: "+error.message;
+ }
+}
 async function logoutUser(){
  await db.auth.signOut();
  location.reload();
