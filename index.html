@@ -208,6 +208,10 @@ cell(flatNo);
     save.disabled=true;
     save.textContent="Saving...";
     const {error}=await db.from("flats").update({
+ owner_name:owner.value.trim(),
+ mobile_no:mobile.value.trim(),
+ status:status.value
+}).eq("flat_no",flat.flat_no);
      owner_name:owner.value.trim(),
      mobile_no:mobile.value.trim(),
      status:status.value
