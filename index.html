@@ -135,6 +135,24 @@ td input,td select{width:100%;min-width:110px}
 <button onclick="savePayment()">Save Payment</button>
 <p id="paymentMessage"></p>
 </section>
+ <section class="card" id="receiptBox" style="display:none">
+ <div id="receiptContent">
+  <h2 style="text-align:center">Golden B2 Society</h2>
+  <h3 style="text-align:center">Payment Receipt</h3>
+  <hr>
+  <p id="receiptNumber"></p>
+  <p id="receiptFlat"></p>
+  <p id="receiptOwner"></p>
+  <p id="receiptType"></p>
+  <p id="receiptMonth"></p>
+  <p id="receiptAmount"></p>
+  <p id="receiptDate"></p>
+  <p id="receiptMode"></p>
+  <hr>
+  <p style="text-align:center">धन्यवाद!</p>
+ </div>
+ <button onclick="window.print()">Print Receipt</button>
+</section>
 </main>
 
 <script>
