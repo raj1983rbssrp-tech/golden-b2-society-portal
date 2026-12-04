@@ -711,39 +711,16 @@ async function savePayment(){
   msg.textContent="Error: "+error.message;
  }
 }
- function function openExpenses(){
+ function openExpenses(){
  document.getElementById("flatSection").style.display="none";
  document.getElementById("billingSection").style.display="none";
  document.getElementById("paymentSection").style.display="none";
  document.getElementById("historySection").style.display="none";
  document.getElementById("expensesSection").style.display="block";
-
  document.getElementById("expenseDate").value =
  new Date().toISOString().slice(0,10);
-
  loadExpenseHistory();
 }
- document.getElementById("flatSection").style.display="none";
- document.getElementById("billingSection").style.display="none";
- document.getElementById("paymentSection").style.display="none";
- document.getElementById("historySection").style.display="none";
- document.getElementById("expensesSection").style.display="block";
-
- document.getElementById("expenseDate").value =
- new Date().toISOString().slice(0,10);
-
- loadExpenseHistory();
-}
- document.getElementById("flatSection").style.display="none";
- document.getElementById("billingSection").style.display="none";
- document.getElementById("paymentSection").style.display="none";
- document.getElementById("historySection").style.display="none";
- document.getElementById("expensesSection").style.display="block";
-
- document.getElementById("expenseDate").value =
- new Date().toISOString().slice(0,10);
-}
-
 async function saveExpense(){
  const msg=document.getElementById("expenseMessage");
  const date=document.getElementById("expenseDate").value;
