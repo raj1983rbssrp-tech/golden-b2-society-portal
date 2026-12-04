@@ -69,15 +69,38 @@ const SUPABASE_URL="https://xlyhzsfdbbgffjuqppsh.supabase.co";
 const SUPABASE_KEY="sb_publishable_tAoAv2i266hNwwtsOE8QAQ_9IWvPvc9";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+
 async function loginUser(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
  const msg=document.getElementById("message");
- msg.textContent="Login हो रहा है...";
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){msg.textContent=error.message;return;}
- showDashboard(data.user);
+
+ try {
+   msg.style.color="#333";
+   msg.textContent="Login हो रहा है...";
+
+   const {data,error}=await db.auth.signInWithPassword({
+     email,
+     password
+   });
+
+   if(error){
+     msg.style.color="red";
+     msg.textContent="Login Error: "+error.message;
+     return;
+   }
+
+   msg.style.color="green";
+   msg.textContent="Login सफल हुआ!";
+
+   showDashboard(data.user);
+
+ } catch(error) {
+   msg.style.color="red";
+   msg.textContent="Error: "+error.message;
+ }
 }
+
 
 async function forgotPassword(){
  const email=document.getElementById("email").value.trim();
