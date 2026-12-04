@@ -228,28 +228,35 @@ cell(flatNo);
    const save=document.createElement("button");
    save.className="save";
    save.textContent="Save";
-   save.onclick=async()=>{
-    save.disabled=true;
-    save.textContent="Saving...";
-    const {error}=await db.from("flats").update({
- owner_name:owner.value.trim(),
- mobile_no:mobile.value.trim(),
- status:status.value
-}).eq("flat_no",flat.flat_no);
-     owner_name:owner.value.trim(),
-     mobile_no:mobile.value.trim(),
-     status:status.value
-    }).eq("flat_no",flat.flat_no);
-    save.disabled=false;
-    save.textContent="Save";
-    if(error){
-     msg.style.color="#b42318";
-     msg.textContent="Save Error: "+error.message;
-    }else{
-     msg.style.color="green";
-     msg.textContent="Flat "+displayFlatNo+" की जानकारी Save हो गई।";
-    }
-   };
+   
+save.onclick=async()=>{
+ save.disabled=true;
+ save.textContent="Saving...";
+ msg.textContent="";
+
+ try {
+  const {error}=await db.from("flats").update({
+   owner_name:owner.value.trim(),
+   mobile_no:mobile.value.trim(),
+   status:status.value
+  }).eq("flat_no",flat.flat_no);
+
+  if(error){
+   msg.style.color="#b42318";
+   msg.textContent="Save Error: "+error.message;
+  }else{
+   msg.style.color="green";
+   msg.textContent="Flat "+displayFlatNo+" की जानकारी Save हो गई।";
+  }
+ }catch(error){
+  msg.style.color="#b42318";
+  msg.textContent="Error: "+error.message;
+ }finally{
+  save.disabled=false;
+  save.textContent="Save";
+ }
+};
+
    cell(save);
    tbody.appendChild(tr);
   }
