@@ -306,7 +306,99 @@ save.onclick=async()=>{
  msg.style.color="green";
  msg.textContent="कुल "+data.length+" Flats लोड हुए।";
 }
+function openBilling(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="block";
+ loadBilling();
+}
 
+async function loadBilling(){
+ const month=document.getElementById("billingMonth").value;
+ const msg=document.getElementById("billingMessage");
+ const container=document.getElementById("billingContainer");
+
+ msg.style.color="#333";
+ msg.textContent="Bills लोड हो रहे हैं...";
+ container.replaceChildren();
+
+ try{
+  const {data:bills,error}=await db
+   .from("society_monthly_charges")
+   .select("flat_no,charge_type,charge_month,charge_amount")
+   .eq("charge_month",month)
+   .order("flat_no");
+
+  if(error) throw error;
+
+  const {data:payments,payError}=await db
+   .from("society_payments")
+   .select("flat_no,charge_type,charge_month,amount")
+   .eq("charge_month",month);
+
+  if(payError) throw payError;
+
+  if(!bills || bills.length===0){
+   msg.textContent="इस महीने के Bills नहीं मिले।";
+   return;
+  }
+
+  const paidMap={};
+
+  (payments||[]).forEach(p=>{
+   const key=p.flat_no+"_"+p.charge_type;
+   paidMap[key]=(paidMap[key]||0)+Number(p.amount||0);
+  });
+
+  const table=document.createElement("table");
+  const thead=document.createElement("thead");
+  thead.innerHTML="<tr><th>Flat No.</th><th>Charge Type</th><th>Bill Amount</th><th>Paid</th><th>Balance</th></tr>";
+  table.appendChild(thead);
+
+  const tbody=document.createElement("tbody");
+  let totalBill=0,totalPaid=0,totalBalance=0;
+
+  bills.forEach(b=>{
+   const key=b.flat_no+"_"+b.charge_type;
+   const amount=Number(b.charge_amount||0);
+   const paid=paidMap[key]||0;
+   const balance=Math.max(0,amount-paid);
+
+   totalBill+=amount;
+   totalPaid+=paid;
+   totalBalance+=balance;
+
+   const tr=document.createElement("tr");
+
+   [
+    b.flat_no,
+    b.charge_type==="maintenance"?"Maintenance":"Water",
+    "₹"+amount.toFixed(2),
+    "₹"+paid.toFixed(2),
+    "₹"+balance.toFixed(2)
+   ].forEach(value=>{
+    const td=document.createElement("td");
+    td.textContent=value;
+    tr.appendChild(td);
+   });
+
+   tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  container.appendChild(table);
+
+  msg.style.color="green";
+  msg.textContent=
+   "कुल Bills: "+bills.length+
+   " | कुल बिल: ₹"+totalBill.toFixed(2)+
+   " | जमा: ₹"+totalPaid.toFixed(2)+
+   " | बाकी: ₹"+totalBalance.toFixed(2);
+
+ }catch(error){
+  msg.style.color="#b42318";
+  msg.textContent="Error: "+error.message;
+ }
+}
 async function logoutUser(){
  await db.auth.signOut();
  location.reload();
