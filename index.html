@@ -875,6 +875,8 @@ async function loadMonthlySummary(){
 
  const actualYear=Number(month)>=4 ? year : year+1;
  const chargeMonth=actualYear+"-"+month+"-01";
+ const startDate=chargeMonth;
+const endDate=Number(month)===12 ? (actualYear+1)+"-01-01" : actualYear+"-"+String(Number(month)+1).padStart(2,"0")+"-01";
 
  msg.textContent="हिसाब लोड हो रहा है...";
  result.innerHTML="";
