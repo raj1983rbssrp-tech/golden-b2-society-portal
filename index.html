@@ -955,7 +955,6 @@ if(expenses.error) throw expenses.error;
   const totalDue=maintenanceDue+waterDue;
   const totalPaid=maintenancePaid+waterPaid;
   const balance=totalDue-totalPaid;
-});
   result.innerHTML=`
    <h3>${chargeMonth} का हिसाब</h3>
    <table border="1" cellpadding="8">
