@@ -1083,9 +1083,11 @@ flats.data.forEach(flat=>{
    const totalPaid=maintenancePaid+waterPaid;
    const balance=totalBill-totalPaid;
 
-   grandBill+=totalBill;
-   grandPaid+=totalPaid;
-   grandDue+=balance;
+   grandMaintenance+=maintenanceBill;
+grandWater+=waterBill;
+grandBill+=totalBill;
+grandPaid+=totalPaid;
+grandDue+=balance;
 
    rows+=`<tr>
     <td>${flat.flat_no}</td>
