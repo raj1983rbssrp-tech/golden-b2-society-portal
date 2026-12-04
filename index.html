@@ -777,6 +777,7 @@ async function saveExpense(){
   document.getElementById("expenseDescription").value="";
   document.getElementById("expenseCategory").value="";
   document.getElementById("expenseAmount").value="";
+  await loadExpenseHistory();
 
  }catch(error){
   msg.style.color="red";
