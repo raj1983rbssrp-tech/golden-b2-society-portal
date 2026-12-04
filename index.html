@@ -249,7 +249,7 @@ save.onclick=async()=>{
    owner_name:ownerName,
    mobile_no:mobileNo,
    status:flatStatus
-  }).eq("flat_no",flatNo).select();
+  }).eq("flat_no",flat.flat_no).select();
 
   if(error){
    msg.style.color="#b42318";
