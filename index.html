@@ -234,7 +234,7 @@ cell(flatNo);
 save.onclick=async()=>{
  const row=save.closest("tr");
  const inputs=row.querySelectorAll("input,select");
- const flatNo=Number(row.querySelector("strong").textContent);
+ const flatNo=flat.flat_no;
 
  const ownerName=inputs[0].value.trim();
  const mobileNo=inputs[1].value.trim();
