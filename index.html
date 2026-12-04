@@ -1218,6 +1218,125 @@ async function loadFinalSummary(){
   msg.textContent="Error: "+error.message;
  }
 }
+ async function downloadFlatPDF(flatNo){
+ const printWindow=window.open("","_blank");
+ if(!printWindow){
+  alert("Popup Allow करें।");
+  return;
+ }
+
+ try{
+  const year=Number(document.getElementById("flatYearlySummaryYear").value);
+  const startDate=year+"-04-01";
+  const endDate=(year+1)+"-04-01";
+
+  const [flatResult,billResult,paymentResult]=await Promise.all([
+   db.from("flats").select("flat_no,owner_name").eq("flat_no",flatNo).single(),
+   db.from("society_monthly_charges")
+    .select("charge_type,charge_amount")
+    .eq("flat_no",flatNo)
+    .gte("charge_month",startDate).lt("charge_month",endDate),
+   db.from("society_payments")
+    .select("charge_type,amount")
+    .eq("flat_no",flatNo)
+    .gte("charge_month",startDate).lt("charge_month",endDate)
+  ]);
+
+  if(flatResult.error) throw flatResult.error;
+  if(billResult.error) throw billResult.error;
+  if(paymentResult.error) throw paymentResult.error;
+
+  const total=(arr,type,field)=>arr
+   .filter(x=>x.charge_type===type)
+   .reduce((s,x)=>s+Number(x[field]||0),0);
+
+  const mb=total(billResult.data,"maintenance","charge_amount");
+  const wb=total(billResult.data,"water","charge_amount");
+  const mp=total(paymentResult.data,"maintenance","amount");
+  const wp=total(paymentResult.data,"water","amount");
+  const bill=mb+wb;
+  const paid=mp+wp;
+
+  printWindow.document.write(`
+   <html><head><title>Flat ${flatNo} Yearly Statement</title></head>
+   <body style="font-family:Arial;padding:25px">
+    <h2>Golden B2 Society</h2>
+    <h3>Flat-wise Yearly Statement</h3>
+    <p>Financial Year: ${year}-${year+1}</p>
+    <p>Flat No: ${flatNo}</p>
+    <p>Owner Name: ${flatResult.data.owner_name||""}</p>
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+     <tr><th>Charge</th><th>Bill</th><th>Paid</th><th>Balance</th></tr>
+     <tr><td>Maintenance</td><td>₹${mb.toFixed(2)}</td><td>₹${mp.toFixed(2)}</td><td>₹${(mb-mp).toFixed(2)}</td></tr>
+     <tr><td>Water</td><td>₹${wb.toFixed(2)}</td><td>₹${wp.toFixed(2)}</td><td>₹${(wb-wp).toFixed(2)}</td></tr>
+     <tr><th>Total</th><th>₹${bill.toFixed(2)}</th><th>₹${paid.toFixed(2)}</th><th>₹${(bill-paid).toFixed(2)}</th></tr>
+    </table>
+    <script>window.onload=function(){window.print();};<\/script>
+   </body></html>
+  `);
+  printWindow.document.close();
+
+ }catch(error){
+  printWindow.close();
+  alert("PDF Error: "+error.message);
+ }
+}
+ async function shareFlatWhatsApp(flatNo){
+ const year=Number(document.getElementById("flatYearlySummaryYear").value);
+ const startDate=year+"-04-01";
+ const endDate=(year+1)+"-04-01";
+
+ try{
+  const [flatResult,billResult,paymentResult]=await Promise.all([
+   db.from("flats").select("flat_no,owner_name,mobile_no").eq("flat_no",flatNo).single(),
+   db.from("society_monthly_charges")
+    .select("charge_type,charge_amount")
+    .eq("flat_no",flatNo)
+    .gte("charge_month",startDate).lt("charge_month",endDate),
+   db.from("society_payments")
+    .select("charge_type,amount")
+    .eq("flat_no",flatNo)
+    .gte("charge_month",startDate).lt("charge_month",endDate)
+  ]);
+
+  if(flatResult.error) throw flatResult.error;
+  if(billResult.error) throw billResult.error;
+  if(paymentResult.error) throw paymentResult.error;
+
+  const total=(arr,type,field)=>arr
+   .filter(x=>x.charge_type===type)
+   .reduce((s,x)=>s+Number(x[field]||0),0);
+
+  const mb=total(billResult.data,"maintenance","charge_amount");
+  const wb=total(billResult.data,"water","charge_amount");
+  const mp=total(paymentResult.data,"maintenance","amount");
+  const wp=total(paymentResult.data,"water","amount");
+
+  const message=
+`*Golden B2 Society*
+*Yearly Statement ${year}-${year+1}*
+
+Flat No: ${flatNo}
+Owner: ${flatResult.data.owner_name||""}
+
+Maintenance Bill: ₹${mb.toFixed(2)}
+Maintenance Paid: ₹${mp.toFixed(2)}
+Maintenance Due: ₹${(mb-mp).toFixed(2)}
+
+Water Bill: ₹${wb.toFixed(2)}
+Water Paid: ₹${wp.toFixed(2)}
+Water Due: ₹${(wb-wp).toFixed(2)}
+
+Total Bill: ₹${(mb+wb).toFixed(2)}
+Total Paid: ₹${(mp+wp).toFixed(2)}
+Total Due: ₹${(mb+wb-mp-wp).toFixed(2)}`;
+
+  window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+
+ }catch(error){
+  alert("WhatsApp Error: "+error.message);
+ }
+}
 async function logoutUser(){
  await db.auth.signOut();
  location.reload();
