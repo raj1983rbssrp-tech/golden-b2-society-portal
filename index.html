@@ -1053,7 +1053,7 @@ function openFlatYearlySummary(){
   let grandBill=0;
   let grandPaid=0;
   let grandDue=0;
-
+flats.data.forEach(flat=>{
   const isActive = flat.status === "active";
    const flatBills=isActive
     ? bills.filter(x=>x.flat_no===flat.flat_no)
