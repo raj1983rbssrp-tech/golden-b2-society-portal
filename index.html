@@ -184,7 +184,8 @@ async function loadFlats(){
   const tbody=document.createElement("tbody");
 
   for(let no=floor.start;no<=floor.end;no++){
-   const flat=data.find(item=>item.flat_no==="B2-"+String(no).padStart(3,"0"));
+   const displayNo=Math.floor((no-1)/24+1)*100+((no-1)%24+1);
+const flat=data.find(item=>item.flat_no==="B2-"+String(no).padStart(3,"0") || String(item.flat_no)===String(displayNo));
    
   if(!flat) {
   msg.textContent = "Database में Flat " + no + " नहीं मिला।";
@@ -199,7 +200,7 @@ function cell(el){
 }
 
 const flatNo=document.createElement("strong");
-const displayFlatNo=Math.floor((no-1)/24+1)*100+((no-1)%24+1);
+const displayFlatNo=displayNo;
 flatNo.textContent=displayFlatNo;
 cell(flatNo);
 
