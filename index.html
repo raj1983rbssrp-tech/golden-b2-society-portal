@@ -1058,7 +1058,9 @@ function openFlatYearlySummary(){
    const flatBills=isActive
     ? bills.filter(x=>x.flat_no===flat.flat_no)
     : [];
-   const flatPayments=payments.filter(x=>x.flat_no===flat.flat_no);
+   const flatPayments=isActive
+    ? payments.filter(x=>x.flat_no===flat.flat_no)
+    : [];
 
    const maintenanceBill=flatBills
     .filter(x=>x.charge_type==="maintenance")
