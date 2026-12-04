@@ -992,26 +992,34 @@ async function loadFinalSummary(){
  result.innerHTML="";
 
  try{
+  async function fetchAll(table, columns, dateColumn){
+   let all=[];
+   let from=0;
+
+   while(true){
+    const {data,error}=await db
+     .from(table)
+     .select(columns)
+     .gte(dateColumn,startDate)
+     .lt(dateColumn,endDate)
+     .range(from,from+999);
+
+    if(error) throw error;
+
+    all=all.concat(data||[]);
+
+    if(!data || data.length<1000) break;
+    from+=1000;
+   }
+
+   return all;
+  }
+
   const [bills,payments,expenses]=await Promise.all([
-   db.from("society_monthly_charges")
-    .select("charge_type,charge_amount")
-    .gte("charge_month",startDate)
-    .lt("charge_month",endDate),
-
-   db.from("society_payments")
-    .select("charge_type,amount")
-    .gte("charge_month",startDate)
-    .lt("charge_month",endDate),
-
-   db.from("society_expenses")
-    .select("amount")
-    .gte("expense_date",startDate)
-    .lt("expense_date",endDate)
+   fetchAll("society_monthly_charges","charge_type,charge_amount","charge_month"),
+   fetchAll("society_payments","charge_type,amount","charge_month"),
+   fetchAll("society_expenses","amount","expense_date")
   ]);
-
-  if(bills.error) throw bills.error;
-  if(payments.error) throw payments.error;
-  if(expenses.error) throw expenses.error;
 
   const sum=(items,field,type)=>{
    return items
@@ -1019,20 +1027,18 @@ async function loadFinalSummary(){
     .reduce((total,x)=>total+Number(x[field]||0),0);
   };
 
-  const maintenanceBill=sum(bills.data,"charge_amount","maintenance");
-  const waterBill=sum(bills.data,"charge_amount","water");
-
-  const maintenancePaid=sum(payments.data,"amount","maintenance");
-  const waterPaid=sum(payments.data,"amount","water");
+  const maintenanceBill=sum(bills,"charge_amount","maintenance");
+  const waterBill=sum(bills,"charge_amount","water");
+  const maintenancePaid=sum(payments,"amount","maintenance");
+  const waterPaid=sum(payments,"amount","water");
 
   const totalBill=maintenanceBill+waterBill;
   const totalPaid=maintenancePaid+waterPaid;
   const totalDue=totalBill-totalPaid;
-  const totalExpense=sum(expenses.data,"amount");
+  const totalExpense=sum(expenses,"amount");
 
   result.innerHTML=`
    <h3>Financial Year ${year}-${String(year+1).slice(-2)}</h3>
-
    <table border="1" cellpadding="8">
     <tr><th>विवरण</th><th>बिल राशि</th><th>जमा राशि</th><th>बकाया</th></tr>
     <tr>
