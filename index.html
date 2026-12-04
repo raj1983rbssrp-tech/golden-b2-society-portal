@@ -1042,7 +1042,7 @@ function openFlatYearlySummary(){
   }
 
   const [flats,bills,payments]=await Promise.all([
-   db.from("flats").select("flat_no,owner_name,mobile_no").order("flat_no"),
+   db.from("flats").select("flat_no,owner_name,mobile_no,status").order("flat_no"),
    fetchAll("society_monthly_charges","flat_no,charge_type,charge_amount","charge_month"),
    fetchAll("society_payments","flat_no,charge_type,amount","charge_month")
   ]);
@@ -1054,7 +1054,7 @@ function openFlatYearlySummary(){
   let grandPaid=0;
   let grandDue=0;
 
-  flats.data.forEach(flat=>{
+  const isActive = flat.status === "active";
    const flatBills=bills.filter(x=>x.flat_no===flat.flat_no);
    const flatPayments=payments.filter(x=>x.flat_no===flat.flat_no);
 
