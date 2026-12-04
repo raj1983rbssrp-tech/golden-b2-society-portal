@@ -992,6 +992,113 @@ function openFlatYearlySummary(){
 
  loadFlatYearlySummary();
 }
+ async function loadFlatYearlySummary(){
+ const msg=document.getElementById("flatYearlySummaryMessage");
+ const result=document.getElementById("flatYearlySummaryResult");
+
+ const year=Number(document.getElementById("flatYearlySummaryYear").value);
+ const startDate=year+"-04-01";
+ const endDate=(year+1)+"-04-01";
+
+ msg.textContent="फ्लैट का हिसाब लोड हो रहा है...";
+ result.innerHTML="";
+
+ try{
+  async function fetchAll(table,columns,dateColumn){
+   let all=[];
+   let from=0;
+
+   while(true){
+    const {data,error}=await db.from(table)
+     .select(columns)
+     .gte(dateColumn,startDate)
+     .lt(dateColumn,endDate)
+     .range(from,from+999);
+
+    if(error) throw error;
+    all=all.concat(data||[]);
+    if(!data || data.length<1000) break;
+    from+=1000;
+   }
+   return all;
+  }
+
+  const [flats,bills,payments]=await Promise.all([
+   db.from("flats").select("flat_no,owner_name").order("flat_no"),
+   fetchAll("society_monthly_charges","flat_no,charge_type,charge_amount","charge_month"),
+   fetchAll("society_payments","flat_no,charge_type,amount","charge_month")
+  ]);
+
+  if(flats.error) throw flats.error;
+
+  let rows="";
+  let grandBill=0;
+  let grandPaid=0;
+  let grandDue=0;
+
+  flats.data.forEach(flat=>{
+   const flatBills=bills.filter(x=>x.flat_no===flat.flat_no);
+   const flatPayments=payments.filter(x=>x.flat_no===flat.flat_no);
+
+   const maintenanceBill=flatBills
+    .filter(x=>x.charge_type==="maintenance")
+    .reduce((s,x)=>s+Number(x.charge_amount||0),0);
+
+   const waterBill=flatBills
+    .filter(x=>x.charge_type==="water")
+    .reduce((s,x)=>s+Number(x.charge_amount||0),0);
+
+   const maintenancePaid=flatPayments
+    .filter(x=>x.charge_type==="maintenance")
+    .reduce((s,x)=>s+Number(x.amount||0),0);
+
+   const waterPaid=flatPayments
+    .filter(x=>x.charge_type==="water")
+    .reduce((s,x)=>s+Number(x.amount||0),0);
+
+   const totalBill=maintenanceBill+waterBill;
+   const totalPaid=maintenancePaid+waterPaid;
+   const balance=totalBill-totalPaid;
+
+   grandBill+=totalBill;
+   grandPaid+=totalPaid;
+   grandDue+=balance;
+
+   rows+=`<tr>
+    <td>${flat.flat_no}</td>
+    <td>${flat.owner_name||""}</td>
+    <td>₹${maintenanceBill.toFixed(2)}</td>
+    <td>₹${waterBill.toFixed(2)}</td>
+    <td>₹${totalBill.toFixed(2)}</td>
+    <td>₹${totalPaid.toFixed(2)}</td>
+    <td>₹${balance.toFixed(2)}</td>
+   </tr>`;
+  });
+
+  result.innerHTML=`
+   <h3>Financial Year ${year}-${String(year+1).slice(-2)}</h3>
+   <table border="1" cellpadding="6">
+    <tr>
+     <th>Flat No.</th><th>Owner Name</th>
+     <th>Maintenance</th><th>Water</th>
+     <th>कुल बिल</th><th>जमा</th><th>बकाया</th>
+    </tr>
+    ${rows}
+    <tr>
+     <th colspan="2">कुल</th>
+     <th colspan="2"> </th>
+     <th>₹${grandBill.toFixed(2)}</th>
+     <th>₹${grandPaid.toFixed(2)}</th>
+     <th>₹${grandDue.toFixed(2)}</th>
+    </tr>
+   </table>`;
+
+  msg.textContent="Flat-wise Yearly Summary तैयार है।";
+
+ }catch(error){
+  msg.textContent="Error: "+error.message;
+ }
+}
 async function loadFinalSummary(){
  const msg=document.getElementById("finalSummaryMessage");
  const result=document.getElementById("finalSummaryResult");
