@@ -614,7 +614,70 @@ async function savePayment(){
  }
 }
 
- 
+ async function loadPaymentHistory(){
+ const section=document.getElementById("historySection");
+ const msg=document.getElementById("historyMessage");
+ const container=document.getElementById("historyContainer");
+ const month=document.getElementById("historyMonth").value;
+
+ section.style.display="block";
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="none";
+
+ msg.style.color="#333";
+ msg.textContent="Payment रिकॉर्ड लोड हो रहे हैं...";
+ container.replaceChildren();
+
+ try{
+  const {data,error}=await db
+   .from("society_payments")
+   .select("flat_no,charge_type,charge_month,amount,payment_mode,payment_date,receipt_no")
+   .eq("charge_month",month)
+   .order("payment_date",{ascending:false});
+
+  if(error) throw error;
+
+  const table=document.createElement("table");
+  const thead=document.createElement("thead");
+  thead.innerHTML="<tr><th>Receipt No.</th><th>Flat No.</th><th>Charge</th><th>Amount</th><th>Mode</th><th>Date</th></tr>";
+  table.appendChild(thead);
+
+  const tbody=document.createElement("tbody");
+  let total=0;
+
+  (data||[]).forEach(p=>{
+   total+=Number(p.amount||0);
+
+   const tr=document.createElement("tr");
+   [
+    p.receipt_no,
+    p.flat_no,
+    p.charge_type==="maintenance"?"Maintenance":"Water",
+    "₹"+Number(p.amount).toFixed(2),
+    p.payment_mode,
+    p.payment_date
+   ].forEach(value=>{
+    const td=document.createElement("td");
+    td.textContent=value||"";
+    tr.appendChild(td);
+   });
+
+   tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  container.appendChild(table);
+
+  msg.style.color="green";
+  msg.textContent="कुल Payments: "+(data||[]).length+
+   " | कुल जमा राशि: ₹"+total.toFixed(2);
+
+ }catch(error){
+  msg.style.color="#b42318";
+  msg.textContent="Error: "+error.message;
+ }
+}
 async function logoutUser(){
  await db.auth.signOut();
  location.reload();
