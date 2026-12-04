@@ -1331,7 +1331,21 @@ Total Bill: ₹${(mb+wb).toFixed(2)}
 Total Paid: ₹${(mp+wp).toFixed(2)}
 Total Due: ₹${(mb+wb-mp-wp).toFixed(2)}`;
 
-  window.open("https://wa.me/?text="+encodeURIComponent(message),"_blank");
+  let phone=String(flatResult.data.mobile_no||"").replace(/\D/g,"");
+
+if(phone.length===10){
+ phone="91"+phone;
+}
+
+if(!phone){
+ alert("इस Flat का Mobile Number उपलब्ध नहीं है।");
+ return;
+}
+
+window.open(
+ "https://wa.me/"+phone+"?text="+encodeURIComponent(message),
+ "_blank"
+);
 
  }catch(error){
   alert("WhatsApp Error: "+error.message);
