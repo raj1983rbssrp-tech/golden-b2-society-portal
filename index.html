@@ -1049,9 +1049,11 @@ function openFlatYearlySummary(){
   if(flats.error) throw flats.error;
 
   let rows="";
-  let grandBill=0;
-  let grandPaid=0;
-  let grandDue=0;
+let grandMaintenance=0;
+let grandWater=0;
+let grandBill=0;
+let grandPaid=0;
+let grandDue=0;
 flats.data.forEach(flat=>{
   const isActive = flat.status === "active";
    const flatBills=isActive
