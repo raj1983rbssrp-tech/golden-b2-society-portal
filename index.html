@@ -530,6 +530,58 @@ async function savePayment(){
  msg.textContent="Payment Save हो रही है...";
 
  try{
+  const {data:payment,error}=await db
+   .from("society_payments")
+   .insert({
+    flat_no:flat,
+    charge_type:type,
+    charge_month:month,
+    amount:amount,
+    payment_mode:mode,
+    payment_date:date,
+    receipt_no:receipt
+   })
+   .select()
+   .single();
+
+  if(error) throw error;
+
+  const {data:flatData,error:flatError}=await db
+   .from("flats")
+   .select("owner_name")
+   .eq("flat_no",flat)
+   .single();
+
+  if(flatError) throw flatError;
+
+  document.getElementById("receiptNumber").textContent="Receipt No.: "+payment.receipt_no;
+  document.getElementById("receiptFlat").textContent="Flat Number: "+flat;
+  document.getElementById("receiptOwner").textContent="Owner Name: "+(flatData.owner_name||"");
+  document.getElementById("receiptType").textContent="Charge Type: "+(type==="maintenance"?"Maintenance":"Water");
+  document.getElementById("receiptMonth").textContent="Month: "+new Date(month+"T00:00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+  document.getElementById("receiptAmount").textContent="Amount Paid: ₹"+amount.toFixed(2);
+  document.getElementById("receiptDate").textContent="Payment Date: "+date;
+  document.getElementById("receiptMode").textContent="Payment Mode: "+mode;
+
+  document.getElementById("receiptBox").style.display="block";
+  msg.style.color="green";
+  msg.textContent="Payment Save हो गई और Receipt तैयार है।";
+
+ }catch(error){
+  msg.style.color="#b42318";
+  msg.textContent="Payment Error: "+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="Save Payment";
+ }
+}
+
+ const button=document.querySelector("#paymentSection button");
+ button.disabled=true;
+ button.textContent="Saving...";
+ msg.textContent="Payment Save हो रही है...";
+
+ try{
   const {error}=await db.from("society_payments").insert({
    flat_no:flat,
    charge_type:type,
