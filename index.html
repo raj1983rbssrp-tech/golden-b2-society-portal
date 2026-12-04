@@ -711,7 +711,29 @@ async function savePayment(){
   msg.textContent="Error: "+error.message;
  }
 }
- function openExpenses(){
+ function function openExpenses(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="none";
+ document.getElementById("historySection").style.display="none";
+ document.getElementById("expensesSection").style.display="block";
+
+ document.getElementById("expenseDate").value =
+ new Date().toISOString().slice(0,10);
+
+ loadExpenseHistory();
+}
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="none";
+ document.getElementById("historySection").style.display="none";
+ document.getElementById("expensesSection").style.display="block";
+
+ document.getElementById("expenseDate").value =
+ new Date().toISOString().slice(0,10);
+
+ loadExpenseHistory();
+}
  document.getElementById("flatSection").style.display="none";
  document.getElementById("billingSection").style.display="none";
  document.getElementById("paymentSection").style.display="none";
@@ -763,6 +785,45 @@ async function saveExpense(){
   button.disabled=false;
   button.textContent="Save Expense – खर्च सेव करें";
  }
+}
+ async function loadExpenseHistory(){
+ const box=document.getElementById("expenseHistory");
+ const totalBox=document.getElementById("expenseTotal");
+
+ box.textContent="लोड हो रहा है...";
+
+ const {data,error}=await db
+  .from("society_expenses")
+  .select("expense_date,description,expense_category,amount")
+  .order("expense_date",{ascending:false});
+
+ if(error){
+  box.textContent="Error: "+error.message;
+  return;
+ }
+
+ let total=0;
+ let html=`<table border="1" cellpadding="8">
+ <thead><tr>
+ <th>तारीख</th>
+ <th>विवरण</th>
+ <th>कैटेगरी</th>
+ <th>राशि</th>
+ </tr></thead><tbody>`;
+
+ data.forEach(item=>{
+  total+=Number(item.amount);
+  html+=`<tr>
+  <td>${item.expense_date}</td>
+  <td>${item.description}</td>
+  <td>${item.expense_category}</td>
+  <td>₹${Number(item.amount).toFixed(2)}</td>
+  </tr>`;
+ });
+
+ html+="</tbody></table>";
+ box.innerHTML=html;
+ totalBox.textContent="कुल खर्च: ₹"+total.toFixed(2);
 }
 async function logoutUser(){
  await db.auth.signOut();
