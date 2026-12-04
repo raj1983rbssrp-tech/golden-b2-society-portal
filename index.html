@@ -980,7 +980,18 @@ if(expenses.error) throw expenses.error;
 
  loadFinalSummary();
 }
+function openFlatYearlySummary(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="none";
+ document.getElementById("historySection").style.display="none";
+ document.getElementById("expensesSection").style.display="none";
+ document.getElementById("monthlySummarySection").style.display="none";
+ document.getElementById("finalSummarySection").style.display="none";
+ document.getElementById("flatYearlySummarySection").style.display="block";
 
+ loadFlatYearlySummary();
+}
 async function loadFinalSummary(){
  const msg=document.getElementById("finalSummaryMessage");
  const result=document.getElementById("finalSummaryResult");
