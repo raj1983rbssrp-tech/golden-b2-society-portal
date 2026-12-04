@@ -229,25 +229,36 @@ cell(flatNo);
    save.className="save";
    save.textContent="Save";
    
+
 save.onclick=async()=>{
- alert("Save Button Click हुआ");
+ const row=save.closest("tr");
+ const inputs=row.querySelectorAll("input,select");
+ const flatNo=Number(row.querySelector("strong").textContent);
+
+ const ownerName=inputs[0].value.trim();
+ const mobileNo=inputs[1].value.trim();
+ const flatStatus=inputs[2].value;
+
  save.disabled=true;
  save.textContent="Saving...";
  msg.textContent="";
 
  try {
-  const {error}=await db.from("flats").update({
-   owner_name:owner.value.trim(),
-   mobile_no:mobile.value.trim(),
-   status:status.value
-  }).eq("flat_no",flat.flat_no);
+  const {data,error}=await db.from("flats").update({
+   owner_name:ownerName,
+   mobile_no:mobileNo,
+   status:flatStatus
+  }).eq("flat_no",flatNo).select();
 
   if(error){
    msg.style.color="#b42318";
    msg.textContent="Save Error: "+error.message;
+  }else if(!data || data.length===0){
+   msg.style.color="#b42318";
+   msg.textContent="Flat record नहीं मिला।";
   }else{
    msg.style.color="green";
-   msg.textContent="Flat "+displayFlatNo+" की जानकारी Save हो गई।";
+   msg.textContent="Flat "+flatNo+" की जानकारी Save हो गई।";
   }
  }catch(error){
   msg.style.color="#b42318";
@@ -257,6 +268,7 @@ save.onclick=async()=>{
   save.textContent="Save";
  }
 };
+
 
    cell(save);
    tbody.appendChild(tr);
