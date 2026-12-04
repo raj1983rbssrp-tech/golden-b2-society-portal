@@ -448,6 +448,96 @@ async function loadBilling(){
   msg.textContent="Error: "+error.message;
  }
 }
+ async function openPayment(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="block";
+
+ const flatSelect=document.getElementById("paymentFlat");
+ const msg=document.getElementById("paymentMessage");
+
+ flatSelect.replaceChildren();
+ msg.textContent="Flats लोड हो रहे हैं...";
+
+ const month=document.getElementById("paymentMonth").value;
+ const type=document.getElementById("paymentType").value;
+
+ const {data,error}=await db
+  .from("society_monthly_charges")
+  .select("flat_no")
+  .eq("charge_month",month)
+  .eq("charge_type",type)
+  .order("flat_no");
+
+ if(error){
+  msg.textContent="Error: "+error.message;
+  return;
+ }
+
+ const flats=[...new Set((data||[]).map(x=>x.flat_no))];
+
+ flats.forEach(no=>{
+  const option=document.createElement("option");
+  option.value=no;
+  option.textContent="Flat "+no;
+  flatSelect.appendChild(option);
+ });
+
+ msg.style.color="green";
+ msg.textContent=flats.length+" Flats लोड हुए।";
+
+ document.getElementById("paymentDate").value=
+  new Date().toISOString().slice(0,10);
+}
+
+async function savePayment(){
+ const msg=document.getElementById("paymentMessage");
+ const flat=document.getElementById("paymentFlat").value;
+ const type=document.getElementById("paymentType").value;
+ const month=document.getElementById("paymentMonth").value;
+ const amount=Number(document.getElementById("paymentAmount").value);
+ const mode=document.getElementById("paymentMode").value;
+ const date=document.getElementById("paymentDate").value;
+ const receipt=document.getElementById("receiptNo").value.trim();
+
+ if(!flat || !amount || amount<=0 || !date || !receipt){
+  msg.style.color="#b42318";
+  msg.textContent="सभी जानकारी सही-सही भरें।";
+  return;
+ }
+
+ const button=document.querySelector("#paymentSection button");
+ button.disabled=true;
+ button.textContent="Saving...";
+ msg.textContent="Payment Save हो रही है...";
+
+ try{
+  const {error}=await db.from("society_payments").insert({
+   flat_no:flat,
+   charge_type:type,
+   charge_month:month,
+   amount:amount,
+   payment_mode:mode,
+   payment_date:date,
+   receipt_no:receipt
+  });
+
+  if(error) throw error;
+
+  msg.style.color="green";
+  msg.textContent="Payment सफलतापूर्वक Save हो गई।";
+
+  document.getElementById("paymentAmount").value="";
+  document.getElementById("receiptNo").value="";
+
+ }catch(error){
+  msg.style.color="#b42318";
+  msg.textContent="Payment Error: "+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="Save Payment";
+ }
+}
 async function logoutUser(){
  await db.auth.signOut();
  location.reload();
