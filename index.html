@@ -590,38 +590,7 @@ async function savePayment(){
  }
 }
 
- const button=document.querySelector("#paymentSection button");
- button.disabled=true;
- button.textContent="Saving...";
- msg.textContent="Payment Save हो रही है...";
-
- try{
-  const {error}=await db.from("society_payments").insert({
-   flat_no:flat,
-   charge_type:type,
-   charge_month:month,
-   amount:amount,
-   payment_mode:mode,
-   payment_date:date,
-   receipt_no:receipt
-  });
-
-  if(error) throw error;
-
-  msg.style.color="green";
-  msg.textContent="Payment सफलतापूर्वक Save हो गई।";
-
-  document.getElementById("paymentAmount").value="";
-  document.getElementById("receiptNo").value="";
-
- }catch(error){
-  msg.style.color="#b42318";
-  msg.textContent="Payment Error: "+error.message;
- }finally{
-  button.disabled=false;
-  button.textContent="Save Payment";
- }
-}
+ 
 async function logoutUser(){
  await db.auth.signOut();
  location.reload();
