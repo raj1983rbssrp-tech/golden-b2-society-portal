@@ -1098,7 +1098,8 @@ flats.data.forEach(flat=>{
      <button onclick="downloadFlatPDF('${flat.flat_no}')">PDF</button>
      <button onclick="shareFlatWhatsApp('${flat.flat_no}')">WhatsApp</button>
     </td>
-   </tr>`;
+      </tr>`;
+  });
 
   result.innerHTML=`
    <h3>Financial Year ${year}-${String(year+1).slice(-2)}</h3>
