@@ -878,24 +878,44 @@ async function loadMonthlySummary(){
  result.innerHTML="";
 
  try{
-  const [bills,payments,expenses]=await Promise.all([
-   db.from("society_monthly_charges")
-    .select("charge_type,charge_amount")
-    .eq("charge_month",chargeMonth),
+  const fetchAll = async (table, columns, dateColumn) => {
+ let all = [];
+ let from = 0;
 
-   db.from("society_payments")
-    .select("charge_type,amount")
-    .eq("charge_month",chargeMonth),
+ while(true){
+  const {data,error} = await db
+   .from(table)
+   .select(columns)
+   .gte(dateColumn,startDate)
+   .lt(dateColumn,endDate)
+   .range(from,from+999);
 
-   db.from("society_expenses")
-    .select("amount")
-    .gte("expense_date",chargeMonth)
-    .lt("expense_date",actualYear+"-"+String(Number(month)+1).padStart(2,"0")+"-01")
-  ]);
+  if(error) throw error;
 
-  if(bills.error) throw bills.error;
-  if(payments.error) throw payments.error;
-  if(expenses.error) throw expenses.error;
+  all = all.concat(data || []);
+
+  if(!data || data.length < 1000) break;
+
+  from += 1000;
+ }
+
+ return all;
+};
+
+const [bills,payments,expenses] = await Promise.all([
+ fetchAll("society_monthly_charges","charge_type,charge_amount","charge_month")
+  .then(data=>({data,error:null})),
+
+ fetchAll("society_payments","charge_type,amount","charge_month")
+  .then(data=>({data,error:null})),
+
+ fetchAll("society_expenses","amount","expense_date")
+  .then(data=>({data,error:null}))
+]);
+
+if(bills.error) throw bills.error;
+if(payments.error) throw payments.error;
+if(expenses.error) throw expenses.error;
 
   const total=(items,field,type)=>{
    return items
