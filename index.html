@@ -1042,7 +1042,7 @@ function openFlatYearlySummary(){
   }
 
   const [flats,bills,payments]=await Promise.all([
-   db.from("flats").select("flat_no,owner_name").order("flat_no"),
+   db.from("flats").select("flat_no,owner_name,mobile_no").order("flat_no"),
    fetchAll("society_monthly_charges","flat_no,charge_type,charge_amount","charge_month"),
    fetchAll("society_payments","flat_no,charge_type,amount","charge_month")
   ]);
@@ -1090,8 +1090,11 @@ function openFlatYearlySummary(){
     <td>₹${totalBill.toFixed(2)}</td>
     <td>₹${totalPaid.toFixed(2)}</td>
     <td>₹${balance.toFixed(2)}</td>
+    <td>
+     <button onclick="downloadFlatPDF('${flat.flat_no}')">PDF</button>
+     <button onclick="shareFlatWhatsApp('${flat.flat_no}')">WhatsApp</button>
+    </td>
    </tr>`;
-  });
 
   result.innerHTML=`
    <h3>Financial Year ${year}-${String(year+1).slice(-2)}</h3>
