@@ -533,7 +533,7 @@ async function loadBilling(){
    .order("flat_no");
 
   if(error) throw error;
-
+  
   const {data:payments,error:payError}=await db
    .from("society_payments")
    .select("flat_no,charge_type,charge_month,amount")
