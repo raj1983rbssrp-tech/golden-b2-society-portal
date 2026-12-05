@@ -8,214 +8,127 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script> 
 
 <style>
-*{
- box-sizing:border-box;
+
+/* ===== FLAT MASTER MODERN DESIGN ===== */
+
+#flatSection{
+ background:#f4faf6;
+ border:1px solid #dcece2;
+ border-radius:16px;
+ padding:25px;
 }
-body{
- font-family:Arial,sans-serif;
- background:#f0f7f3;
- margin:0;
- color:#18352b;
+
+#flatSection h2{
+ color:#14543e;
+ font-size:25px;
+ border-bottom:3px solid #d4ad55;
+ padding-bottom:15px;
 }
-header{
- background:linear-gradient(135deg,#123c32,#176b50);
+
+#flatSection .small{
+ color:#647b70;
+ font-size:14px;
+}
+
+#flatSection .floor-title{
+ background:linear-gradient(135deg,#123c32,#21845f);
  color:white;
- padding:28px 18px;
- text-align:center;
- border-bottom:4px solid #d4ad55;
+ padding:16px 20px;
+ border-radius:10px;
+ border-left:5px solid #d4ad55;
+ margin-top:25px;
+ box-shadow:0 3px 10px #123c3220;
 }
-header h1{
- margin:0;
- font-size:28px;
- letter-spacing:.5px;
-}
-header p{
- margin:9px 0 0;
- color:#dceee5;
-}
-main{
- max-width:1150px;
- margin:28px auto;
- padding:15px;
-}
-.card{
+
+#flatSection .tablewrap{
  background:white;
- padding:24px;
- border-radius:15px;
- border:1px solid #e1eee6;
- box-shadow:0 5px 20px rgba(18,60,50,.07);
- margin-bottom:22px;
+ border:1px solid #dcece2;
+ border-radius:12px;
+ overflow-x:auto;
+ box-shadow:0 3px 12px #123c3210;
 }
-h2{
- color:#176b50;
- font-size:22px;
- margin-top:0;
- padding-bottom:12px;
- border-bottom:2px solid #e8f3ee;
+
+#flatSection table{
+ width:100%;
+ min-width:750px;
+ border-collapse:separate;
+ border-spacing:0;
 }
-h3{
- color:#176b50;
+
+#flatSection th{
+ background:#e3f2e9;
+ color:#14543e;
+ padding:15px 12px;
+ font-size:14px;
+ border-bottom:2px solid #c8dfd0;
 }
-input,select{
- box-sizing:border-box;
- padding:12px;
- margin:7px 0;
+
+#flatSection td{
+ padding:11px;
+ border-bottom:1px solid #e7f0ea;
+ vertical-align:middle;
+}
+
+#flatSection tbody tr:nth-child(even){
+ background:#f7fbf8;
+}
+
+#flatSection tbody tr:hover{
+ background:#eaf6ee;
+}
+
+#flatSection td input,
+#flatSection td select{
+ width:100%;
+ min-width:120px;
+ padding:11px;
  border:1px solid #cbdcd2;
- border-radius:8px;
- font-size:15px;
- background:#fff;
+ border-radius:7px;
+ background:white;
  color:#18352b;
 }
-input{
- max-width:100%;
- width:100%;
-}
-input:focus,select:focus{
+
+#flatSection td input:focus,
+#flatSection td select:focus{
  outline:none;
  border-color:#21845f;
  box-shadow:0 0 0 3px #21845f20;
 }
-button{
+
+#flatSection td strong{
+ display:inline-block;
+ background:#e5f2ea;
+ color:#14543e;
+ padding:9px 12px;
+ border-radius:7px;
+}
+
+#flatSection button.save{
  background:#176b50;
  color:white;
- border:0;
- padding:12px 18px;
- margin:6px 4px 6px 0;
+ padding:11px 20px;
  border-radius:8px;
- font-size:14px;
- font-weight:600;
- cursor:pointer;
- transition:.2s;
-}
-button:hover{
- background:#104b38;
- transform:translateY(-1px);
-}
-button:disabled{
- opacity:.5;
- cursor:not-allowed;
-}
-#dashboard{
- display:none;
-}
-#dashboard button{
- min-width:190px;
- min-height:48px;
-}
-#login,#resetBox{
- max-width:480px;
- margin:35px auto;
-}
-#login button,#resetBox button{
- width:100%;
-}
-#message,#resetMessage,#flatMessage{
- color:#b42318;
-}
-.tablewrap{
- overflow-x:auto;
- border-radius:9px;
-}
-table{
- width:100%;
- border-collapse:collapse;
- min-width:700px;
- background:white;
-}
-td,th{
- padding:12px;
- border-bottom:1px solid #e5eee8;
- text-align:left;
-}
-th{
- background:#e5f2ea;
- color:#14543e;
- font-weight:700;
-}
-tr:hover td{
- background:#f7fbf8;
-}
-td input,td select{
- width:100%;
- min-width:110px;
-}
-.save{
- background:#176b50;
- padding:9px 15px;
-}
-.small{
- color:#647b70;
- font-size:13px;
-}
-.floor-title{
- background:#e5f2ea;
- color:#14543e;
- padding:14px;
- border-radius:9px;
- margin-top:22px;
- border-left:4px solid #d4ad55;
  font-weight:bold;
+ min-width:90px;
 }
-label{
- display:block;
- color:#315d4a;
- font-weight:600;
- margin-top:12px;
+
+#flatSection button.save:hover{
+ background:#104b38;
 }
-#receiptBox{
- border-radius:12px;
-}
+
 @media(max-width:650px){
- header{
-  padding:21px 12px;
+ #flatSection{
+  padding:13px;
  }
- header h1{
-  font-size:22px;
+ #flatSection h2{
+  font-size:20px;
  }
- main{
-  margin:12px auto;
-  padding:10px;
- }
- .card{
-  padding:16px;
-  border-radius:11px;
- }
- h2{
-  font-size:19px;
- }
- button{
-  width:100%;
-  margin:6px 0;
- }
- #dashboard button{
-  width:100%;
- }
- input,select{
-  width:100%;
+ #flatSection .floor-title{
+  padding:13px;
+  font-size:16px;
  }
 }
-@media print{
- body{
-  background:white;
- }
- body *{
-  visibility:hidden;
- }
- #receiptBox,#receiptBox *{
-  visibility:visible;
- }
- #receiptBox{
-  display:block!important;
-  position:absolute;
-  left:0;
-  top:0;
-  width:90%;
-  box-shadow:none;
- }
- #receiptBox button{
-  display:none;
- }
-}
+
 </style>
 
 </head>
