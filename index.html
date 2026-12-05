@@ -768,7 +768,52 @@ async function downloadReceiptPDF(){
   alert("पहले Payment Save करें।");
   return;
  }
+async function sendReceiptWhatsApp(){
+ const receipt = document.getElementById("receiptContent");
+ const receiptNo = document.getElementById("receiptNo").value;
 
+ if(!receiptNo){
+  alert("पहले Payment Save करें।");
+  return;
+ }
+
+ try{
+  const pdfBlob = await html2pdf()
+   .set({
+    margin:10,
+    filename:receiptNo+".pdf",
+    image:{type:"jpeg",quality:0.98},
+    html2canvas:{scale:2},
+    jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
+   })
+   .from(receipt)
+   .outputPdf("blob");
+
+  const pdfFile = new File(
+   [pdfBlob],
+   receiptNo+".pdf",
+   {type:"application/pdf"}
+  );
+
+  if(navigator.canShare && navigator.canShare({files:[pdfFile]})){
+   await navigator.share({
+    files:[pdfFile],
+    title:"Golden B2 Society Payment Receipt",
+    text:"Payment Receipt - "+receiptNo
+   });
+  }else{
+   await html2pdf().from(receipt).save();
+   window.open("https://wa.me/?text="+encodeURIComponent(
+    "Golden B2 Society Payment Receipt: "+receiptNo+
+    ". कृपया डाउनलोड की गई PDF WhatsApp पर attach करें।"
+   ),"_blank");
+   alert("PDF डाउनलोड हो गई है। WhatsApp में इसे Attach करें।");
+  }
+
+ }catch(error){
+  alert("WhatsApp Share Error: "+error.message);
+ }
+}
  const options = {
   margin: 10,
   filename: document.getElementById("receiptNo").value + ".pdf",
