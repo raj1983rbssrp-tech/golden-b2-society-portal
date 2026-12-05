@@ -695,6 +695,7 @@ async function savePayment(){
   if(flatError) throw flatError;
 
   document.getElementById("receiptNumber").textContent="Receipt No.: "+payment.receipt_no;
+  document.getElementById("receiptNo").value = payment.receipt_no;
   document.getElementById("receiptFlat").textContent="Flat Number: "+flat;
   document.getElementById("receiptOwner").textContent="Owner Name: "+(flatData.owner_name||"");
   document.getElementById("receiptType").textContent="Charge Type: "+(type==="maintenance"?"Maintenance":"Water");
