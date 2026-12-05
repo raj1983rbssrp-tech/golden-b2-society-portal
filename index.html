@@ -746,6 +746,7 @@ async function savePayment(){
   let total=0;
 
   (data||[]).forEach(p=>{
+      const paymentId=p.id;
    total+=Number(p.amount||0);
 
    const tr=document.createElement("tr");
@@ -761,7 +762,17 @@ async function savePayment(){
     td.textContent=value||"";
     tr.appendChild(td);
    });
+   const actionTd=document.createElement("td");
+   const deleteBtn=document.createElement("button");
 
+   deleteBtn.textContent="Delete";
+   deleteBtn.style.background="#dc2626";
+   deleteBtn.style.color="white";
+
+   deleteBtn.onclick=()=>deleteSocietyPayment(paymentId);
+
+   actionTd.appendChild(deleteBtn);
+   tr.appendChild(actionTd);
    tbody.appendChild(tr);
   });
 
