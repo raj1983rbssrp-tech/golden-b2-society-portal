@@ -9,118 +9,75 @@
 
 <style>
 
-/* ===== COLORFUL HEADER ===== */
+/* ===== PREMIUM LOGIN PAGE DESIGN ===== */
 
-header{
- background:linear-gradient(120deg,#123c32,#176b50,#168aad);
- color:white;
- padding:32px 18px;
- text-align:center;
- border-bottom:5px solid #f4c542;
- box-shadow:0 5px 18px #123c3240;
-}
-
-header h1{
- color:white;
- font-size:30px;
- letter-spacing:1px;
- text-shadow:0 2px 5px #0005;
-}
-
-header p{
- color:#fff2c6;
- font-size:16px;
- font-weight:600;
-}
-
-/* ===== COLORFUL DASHBOARD ===== */
-
-#dashboard{
- background:linear-gradient(135deg,#ffffff,#e8f5ee,#eaf3ff);
- border:2px solid #c8e4d3;
+#login,
+#resetBox{
+ max-width:420px;
+ margin:35px auto;
+ padding:30px;
+ background:linear-gradient(145deg,#ffffff,#e8f5ee);
+ border:1px solid #c8dfd0;
+ border-top:5px solid #176b50;
  border-radius:18px;
- padding:28px;
- box-shadow:0 8px 25px #123c3220;
+ box-shadow:0 10px 30px #123c3220;
 }
 
-#dashboard h2{
+#login h2,
+#resetBox h2{
  color:#14543e;
- font-size:26px;
- border-bottom:3px solid #f4c542;
- padding-bottom:15px;
+ text-align:center;
+ font-size:24px;
+ margin-bottom:25px;
 }
 
-#dashboard #userInfo{
- background:#e5f2ea;
- color:#14543e;
- padding:12px 16px;
- border-left:5px solid #d4ad55;
- border-radius:8px;
- font-weight:bold;
+#login input,
+#resetBox input{
+ display:block;
+ width:100%;
+ box-sizing:border-box;
+ margin:14px 0;
+ padding:14px;
+ border:1px solid #cbdcd2;
+ border-radius:9px;
+ background:white;
+ font-size:15px;
 }
 
-/* Dashboard अलग-अलग रंग के Buttons */
-
-#dashboard button:nth-of-type(1){
- background:linear-gradient(135deg,#176b50,#21845f);
+#login input:focus,
+#resetBox input:focus{
+ outline:none;
+ border-color:#21845f;
+ box-shadow:0 0 0 3px #21845f20;
 }
 
-#dashboard button:nth-of-type(2){
- background:linear-gradient(135deg,#167c80,#20a4a8);
-}
-
-#dashboard button:nth-of-type(3){
- background:linear-gradient(135deg,#2463a6,#3988d8);
-}
-
-#dashboard button:nth-of-type(4){
- background:linear-gradient(135deg,#6546a5,#8b65c9);
-}
-
-#dashboard button:nth-of-type(5){
- background:linear-gradient(135deg,#bd7022,#e5a13b);
-}
-
-#dashboard button:nth-of-type(6){
- background:linear-gradient(135deg,#287b9b,#38a6c5);
-}
-
-#dashboard button:nth-of-type(7){
- background:linear-gradient(135deg,#a34b63,#d66b83);
-}
-
-#dashboard button:nth-of-type(8){
- background:linear-gradient(135deg,#4b6395,#718bc2);
-}
-
-#dashboard button:nth-of-type(9){
- background:linear-gradient(135deg,#a83232,#d94b4b);
-}
-
-#dashboard button{
- color:white;
+#login button,
+#resetBox button{
+ width:100%;
+ margin:9px 0;
+ padding:14px;
  border:0;
- border-radius:10px;
- padding:14px 18px;
- margin:8px 6px;
+ border-radius:9px;
+ color:white;
  font-weight:bold;
- box-shadow:0 4px 10px #0002;
- transition:all .25s ease;
+ font-size:15px;
+ background:linear-gradient(120deg,#123c32,#21845f);
+ cursor:pointer;
 }
 
-#dashboard button:hover{
+#login button:hover,
+#resetBox button:hover{
  filter:brightness(1.12);
- transform:translateY(-3px);
- box-shadow:0 7px 15px #0003;
 }
 
-@media(max-width:650px){
- header h1{
-  font-size:23px;
- }
- #dashboard{
-  padding:16px;
- }
+#login button:nth-of-type(2){
+ background:linear-gradient(120deg,#b27b24,#d4ad55);
+}
+
+#login #message,
+#resetBox #resetMessage{
+ text-align:center;
+ font-weight:bold;
 }
 
 </style>
