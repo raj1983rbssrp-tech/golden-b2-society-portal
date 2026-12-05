@@ -731,7 +731,7 @@ async function savePayment(){
  try{
   const {data,error}=await db
    .from("society_payments")
-   .select("flat_no,charge_type,charge_month,amount,payment_mode,payment_date,receipt_no")
+   .select("id,flat_no,charge_type,charge_month,amount,payment_mode,payment_date,receipt_no")
    .eq("charge_month",month)
    .order("payment_date",{ascending:false});
 
@@ -739,7 +739,7 @@ async function savePayment(){
 
   const table=document.createElement("table");
   const thead=document.createElement("thead");
-  thead.innerHTML="<tr><th>Receipt No.</th><th>Flat No.</th><th>Charge</th><th>Amount</th><th>Mode</th><th>Date</th></tr>";
+  thead.innerHTML="<tr><th>Receipt No.</th><th>Flat No.</th><th>Charge</th><th>Amount</th><th>Mode</th><th>Date</th><th>Action</th></tr>";
   table.appendChild(thead);
 
   const tbody=document.createElement("tbody");
