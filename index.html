@@ -783,13 +783,7 @@ async function savePayment(){
 
    tr.appendChild(actionTd);
 
-   deleteBtn.textContent="Delete";
-   deleteBtn.style.background="#dc2626";
-   deleteBtn.style.color="white";
-
-   deleteBtn.onclick=()=>deleteSocietyPayment(paymentId);
-
-   actionTd.appendChild(deleteBtn);
+  
    tr.appendChild(actionTd);
    tbody.appendChild(tr);
   });
