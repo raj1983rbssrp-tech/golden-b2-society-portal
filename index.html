@@ -214,55 +214,7 @@ td input,td select{width:100%;min-width:110px}
  </button>
 
 
-async function downloadReceiptPDF(){
- const receipt=document.getElementById("receiptContent");
- const receiptBox=document.getElementById("receiptBox");
- const receiptNo=document.getElementById("receiptNo").value;
 
- if(!receiptNo){
-  alert("पहले Payment Save करें।");
-  return;
- }
-
- if(typeof html2pdf==="undefined"){
-  alert("PDF Library लोड नहीं हुई।");
-  return;
- }
-
- if(!receipt || !receiptBox){
-  alert("Receipt नहीं मिली।");
-  return;
- }
-
- const oldDisplay=receiptBox.style.display;
-
- try{
-  receiptBox.style.display="block";
-
-  await new Promise(resolve=>setTimeout(resolve,500));
-
-  await html2pdf().set({
-   margin:10,
-   filename:receiptNo+".pdf",
-   image:{type:"jpeg",quality:0.98},
-   html2canvas:{
-    scale:2,
-    backgroundColor:"#ffffff",
-    useCORS:true,
-    logging:true
-   },
-   jsPDF:{
-    unit:"mm",
-    format:"a4",
-    orientation:"portrait"
-   }
-  }).from(receipt).save();
-
- }catch(error){
-  alert("PDF Error: "+error.message);
- }finally{
-  receiptBox.style.display=oldDisplay;
- }
 }
 
  
