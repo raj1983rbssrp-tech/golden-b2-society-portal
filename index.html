@@ -206,7 +206,21 @@ td input,td select{width:100%;min-width:110px}
 </div>
 
  
- <button onclick="window.print()">Print Receipt</button>
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0">
+
+ <button onclick="window.print()" style="background:#1e3a5f;color:white;padding:12px 20px;border:0;border-radius:6px">
+  Print Receipt
+ </button>
+
+ <button onclick="downloadReceiptPDF()" style="background:#16803c;color:white;padding:12px 20px;border:0;border-radius:6px">
+  Download PDF
+ </button>
+
+ <button onclick="sendReceiptWhatsApp()" style="background:#128c7e;color:white;padding:12px 20px;border:0;border-radius:6px">
+  Send on WhatsApp
+ </button>
+
+</div>
 </section>
  <section class="card" id="historySection" style="display:none">
 <h2>Payment History – भुगतान रिकॉर्ड</h2>
