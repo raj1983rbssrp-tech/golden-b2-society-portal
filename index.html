@@ -683,16 +683,7 @@ async function loadBilling(){
 }
 
 
- const options = {
-  margin: 10,
-  filename: document.getElementById("receiptNo").value + ".pdf",
-  image: {type:"jpeg",quality:0.98},
-  html2canvas: {scale:2},
-  jsPDF: {unit:"mm",format:"a4",orientation:"portrait"}
- };
 
- await html2pdf().set(options).from(receipt).save();
-}
 
  const msg=document.getElementById("paymentMessage");
  const flat=document.getElementById("paymentFlat").value;
