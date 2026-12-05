@@ -681,15 +681,7 @@ async function loadBilling(){
   new Date().toISOString().slice(0,10);
 }
 }
-async function savePayment(){
- 
-async function downloadReceiptPDF(){
- const receipt = document.getElementById("receiptContent");
 
- if(!receipt || !document.getElementById("receiptNumber").textContent){
-  alert("पहले Payment Save करें।");
-  return;
- }
 
  const options = {
   margin: 10,
