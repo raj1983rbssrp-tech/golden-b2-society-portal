@@ -172,19 +172,39 @@ td input,td select{width:100%;min-width:110px}
 <p id="paymentMessage"></p>
 </section>
  <section class="card" id="receiptBox" style="display:none">
- <div id="receiptContent">
-  <h2 style="text-align:center">Golden B2 Society</h2>
-  <h3 style="text-align:center">Payment Receipt</h3>
-  <hr>
-  <p id="receiptNumber"></p>
-  <p id="receiptFlat"></p>
-  <p id="receiptOwner"></p>
-  <p id="receiptType"></p>
-  <p id="receiptMonth"></p>
-  <p id="receiptAmount"></p>
-  <p id="receiptDate"></p>
-  <p id="receiptMode"></p>
-  <hr>
+ 
+<div id="receiptContent" style="max-width:700px;margin:20px auto;padding:30px;border:2px solid #1e3a5f;border-radius:12px;background:#fff;color:#222;font-family:Arial,sans-serif">
+
+ <div style="text-align:center;border-bottom:3px solid #1e3a5f;padding-bottom:15px">
+  <h1 style="margin:0;color:#1e3a5f">GOLDEN B2 SOCIETY</h1>
+  <p style="margin:6px 0">PAYMENT RECEIPT</p>
+  <p style="margin:0;font-size:13px">Official Payment Acknowledgement</p>
+ </div>
+
+ <div style="display:flex;justify-content:space-between;gap:15px;margin:22px 0">
+  <div><strong>Receipt Number</strong><p id="receiptNumber"></p></div>
+  <div><strong>Payment Date</strong><p id="receiptDate"></p></div>
+ </div>
+
+ <h3 style="color:#1e3a5f;border-bottom:1px solid #ddd;padding-bottom:8px">Member Details</h3>
+ <p id="receiptFlat"></p>
+ <p id="receiptOwner"></p>
+
+ <h3 style="color:#1e3a5f;border-bottom:1px solid #ddd;padding-bottom:8px">Payment Details</h3>
+ <p id="receiptType"></p>
+ <p id="receiptMonth"></p>
+ <p id="receiptMode"></p>
+
+ <div style="margin-top:25px;padding:18px;background:#eef4fa;border-radius:8px;text-align:center">
+  <p style="margin:0">TOTAL AMOUNT RECEIVED</p>
+  <h2 id="receiptAmount" style="margin:8px 0;color:#1e3a5f"></h2>
+ </div>
+
+ <p style="text-align:center;margin-top:30px">धन्यवाद! आपका भुगतान प्राप्त हुआ।</p>
+ <p style="text-align:right;margin-top:35px">Authorized Signature<br>Golden B2 Society</p>
+
+</div>
+
   <p style="text-align:center">धन्यवाद!</p>
  </div>
  <button onclick="window.print()">Print Receipt</button>
