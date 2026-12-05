@@ -778,6 +778,7 @@ async function savePayment(){
   if(error) throw error;
 
   document.getElementById("receiptNumber").textContent="Receipt No.: "+payment.receipt_no;
+  alert("Receipt Data Set: "+payment.receipt_no);
   document.getElementById("receiptNo").value=payment.receipt_no;
   document.getElementById("receiptFlat").textContent="Flat Number: "+flat;
   document.getElementById("receiptOwner").textContent="Owner Name: "+(flatData.owner_name||"");
