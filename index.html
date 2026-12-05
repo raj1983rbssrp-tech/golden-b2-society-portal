@@ -1357,6 +1357,7 @@ async function loadFinalSummary(){
      <tr><th>Total</th><th>₹${bill.toFixed(2)}</th><th>₹${paid.toFixed(2)}</th><th>₹${(bill-paid).toFixed(2)}</th></tr>
     </table>
     <script>window.onload=function(){window.print();};<\/script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
    </body></html>
   `);
   printWindow.document.close();
