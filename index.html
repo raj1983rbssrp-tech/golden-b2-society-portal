@@ -213,7 +213,62 @@ td input,td select{width:100%;min-width:110px}
   Print Receipt
  </button>
 
- <button onclick="downloadReceiptPDF()" style="background:#16803c;color:white;padding:12px 20px;border:0;border-radius:6px">
+ async function downloadReceiptPDF(){
+ const receipt=document.getElementById("receiptContent");
+ const receiptNo=document.getElementById("receiptNo").value;
+
+ if(!receiptNo){
+  alert("पहले Payment Save करें।");
+  return;
+ }
+
+ if(typeof html2pdf==="undefined"){
+  alert("PDF Library लोड नहीं हुई।");
+  return;
+ }
+
+ if(!receipt){
+  alert("Receipt नहीं मिली।");
+  return;
+ }
+
+ let wrapper;
+
+ try{
+  wrapper=document.createElement("div");
+  wrapper.style.cssText=
+   "position:fixed;top:0;left:0;width:800px;background:white;z-index:999999;padding:20px;";
+
+  const clone=receipt.cloneNode(true);
+  clone.style.display="block";
+  clone.style.background="#ffffff";
+  clone.style.color="#222222";
+
+  wrapper.appendChild(clone);
+  document.body.appendChild(wrapper);
+
+  await html2pdf().set({
+   margin:10,
+   filename:receiptNo+".pdf",
+   image:{type:"jpeg",quality:0.98},
+   html2canvas:{
+    scale:2,
+    useCORS:true,
+    backgroundColor:"#ffffff"
+   },
+   jsPDF:{
+    unit:"mm",
+    format:"a4",
+    orientation:"portrait"
+   }
+  }).from(clone).save();
+
+ }catch(error){
+  alert("PDF Error: "+error.message);
+ }finally{
+  if(wrapper) wrapper.remove();
+ }
+}
   Download PDF
  </button>
 
