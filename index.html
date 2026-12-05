@@ -788,6 +788,33 @@ async function savePayment(){
   msg.textContent="Error: "+error.message;
  }
 }
+ async function deleteSocietyPayment(paymentId){
+
+ if(!confirm("क्या आप यह Payment हमेशा के लिए Delete करना चाहते हैं?")){
+  return;
+ }
+
+ try{
+  const {data,error}=await db
+   .from("society_payments")
+   .delete()
+   .eq("id",paymentId)
+   .select("id");
+
+  if(error) throw error;
+
+  if(!data || data.length===0){
+   alert("Payment Delete नहीं हुई। Permission या ID जाँचें।");
+   return;
+  }
+
+  alert("Payment सफलतापूर्वक Delete हो गई।");
+  await loadPaymentHistory();
+
+ }catch(error){
+  alert("Delete Error: "+error.message);
+ }
+}
  function openExpenses(){
  document.getElementById("flatSection").style.display="none";
  document.getElementById("billingSection").style.display="none";
