@@ -761,7 +761,24 @@ async function loadBilling(){
   button.textContent="Save Payment";
  }
 }
+async function downloadReceiptPDF(){
+ const receipt = document.getElementById("receiptContent");
 
+ if(!receipt || !document.getElementById("receiptNumber").textContent){
+  alert("पहले Payment Save करें।");
+  return;
+ }
+
+ const options = {
+  margin: 10,
+  filename: document.getElementById("receiptNo").value + ".pdf",
+  image: {type:"jpeg",quality:0.98},
+  html2canvas: {scale:2},
+  jsPDF: {unit:"mm",format:"a4",orientation:"portrait"}
+ };
+
+ await html2pdf().set(options).from(receipt).save();
+}
  async function loadPaymentHistory(){
  const section=document.getElementById("historySection");
  const msg=document.getElementById("historyMessage");
