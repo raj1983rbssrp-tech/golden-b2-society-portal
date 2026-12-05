@@ -533,10 +533,7 @@ async function loadBilling(){
    .order("flat_no");
 
   if(error) throw error;
-    const {data:{user}}=await db.auth.getUser();
-
-  const isAdmin =
-   user?.id === "c77dd903-a4cc-4f44-8c33-cc257f4e6983";
+    
   
   const {data:payments,error:payError}=await db
    .from("society_payments")
