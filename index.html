@@ -658,7 +658,7 @@ async function savePayment(){
  const date=document.getElementById("paymentDate").value;
  const receipt=document.getElementById("receiptNo").value.trim();
 
- if(!flat || !amount || amount<=0 || !date || !receipt){
+ if(!flat || !amount || amount<=0 || !date){
   msg.style.color="#b42318";
   msg.textContent="सभी जानकारी सही-सही भरें।";
   return;
