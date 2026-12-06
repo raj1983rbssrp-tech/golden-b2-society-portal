@@ -1417,6 +1417,240 @@ main > section.card:not(#login):not(#resetBox):not(#dashboard) tbody tr:nth-chil
   }
 }
 
+/* ===== GOLDEN B2 PREMIUM PROFESSIONAL THEME ===== */
+
+/* COMMON DESIGN */
+#flatSection,
+#billingSection,
+#paymentSection,
+#historySection,
+#expensesSection,
+#monthlySummarySection,
+#finalSummarySection,
+#flatYearlySummarySection {
+  border-radius: 20px !important;
+  padding: 25px !important;
+  margin: 22px auto !important;
+  box-shadow: 0 10px 28px rgba(20,40,80,.13) !important;
+  box-sizing: border-box !important;
+}
+
+/* DIFFERENT COLOURS */
+#flatSection {
+  --accent:#174a8b;
+  --light:#eaf2ff;
+}
+
+#billingSection {
+  --accent:#087f8c;
+  --light:#e4f8f6;
+}
+
+#paymentSection {
+  --accent:#218653;
+  --light:#e8f7ed;
+}
+
+#historySection {
+  --accent:#7250a5;
+  --light:#f1ebff;
+}
+
+#expensesSection {
+  --accent:#c47b24;
+  --light:#fff3df;
+}
+
+#monthlySummarySection {
+  --accent:#2676bd;
+  --light:#e8f3ff;
+}
+
+#finalSummarySection {
+  --accent:#a17a19;
+  --light:#fff7df;
+}
+
+#flatYearlySummarySection {
+  --accent:#a34f71;
+  --light:#ffedf3;
+}
+
+/* COLOURFUL BACKGROUNDS */
+#flatSection,
+#billingSection,
+#paymentSection,
+#historySection,
+#expensesSection,
+#monthlySummarySection,
+#finalSummarySection,
+#flatYearlySummarySection {
+  background:linear-gradient(145deg,#ffffff,var(--light)) !important;
+  border:2px solid var(--accent) !important;
+  border-top:7px solid var(--accent) !important;
+}
+
+/* HEADINGS */
+#flatSection h2,
+#billingSection h2,
+#paymentSection h2,
+#historySection h2,
+#expensesSection h2,
+#monthlySummarySection h2,
+#finalSummarySection h2,
+#flatYearlySummarySection h2 {
+  color:var(--accent) !important;
+  font-weight:800 !important;
+  border-bottom:3px solid #d4ad55 !important;
+  padding-bottom:13px !important;
+}
+
+/* LABELS */
+#flatSection label,
+#billingSection label,
+#paymentSection label,
+#historySection label,
+#expensesSection label,
+#monthlySummarySection label,
+#finalSummarySection label,
+#flatYearlySummarySection label {
+  color:var(--accent) !important;
+  font-weight:700 !important;
+}
+
+/* INPUTS AND DROPDOWNS */
+#flatSection input,
+#billingSection input,
+#paymentSection input,
+#historySection input,
+#expensesSection input,
+#monthlySummarySection input,
+#finalSummarySection input,
+#flatYearlySummarySection input,
+#flatSection select,
+#billingSection select,
+#paymentSection select,
+#historySection select,
+#expensesSection select,
+#monthlySummarySection select,
+#finalSummarySection select,
+#flatYearlySummarySection select {
+  background:#ffffff !important;
+  color:#26364d !important;
+  border:1.5px solid var(--accent) !important;
+  border-radius:10px !important;
+  padding:11px !important;
+}
+
+/* BUTTONS */
+#flatSection button,
+#billingSection button,
+#paymentSection button,
+#historySection button,
+#expensesSection button,
+#monthlySummarySection button,
+#finalSummarySection button,
+#flatYearlySummarySection button {
+  background:linear-gradient(135deg,var(--accent),#426fa5) !important;
+  color:#ffffff !important;
+  border:1.5px solid #d4ad55 !important;
+  border-radius:10px !important;
+  padding:12px 20px !important;
+  font-weight:700 !important;
+  cursor:pointer !important;
+  box-shadow:0 4px 10px #173b7025 !important;
+}
+
+#flatSection button:hover,
+#billingSection button:hover,
+#paymentSection button:hover,
+#historySection button:hover,
+#expensesSection button:hover,
+#monthlySummarySection button:hover,
+#finalSummarySection button:hover,
+#flatYearlySummarySection button:hover {
+  background:linear-gradient(135deg,#d4ad55,#f5d991) !important;
+  color:#173b70 !important;
+}
+
+/* TABLES */
+#flatSection table,
+#billingSection table,
+#paymentSection table,
+#historySection table,
+#expensesSection table,
+#monthlySummarySection table,
+#finalSummarySection table,
+#flatYearlySummarySection table {
+  width:100% !important;
+  border-collapse:collapse !important;
+  background:#ffffff !important;
+}
+
+#flatSection th,
+#billingSection th,
+#paymentSection th,
+#historySection th,
+#expensesSection th,
+#monthlySummarySection th,
+#finalSummarySection th,
+#flatYearlySummarySection th {
+  background:var(--accent) !important;
+  color:#ffffff !important;
+  padding:13px !important;
+  border:1px solid #ffffff40 !important;
+}
+
+#flatSection td,
+#billingSection td,
+#paymentSection td,
+#historySection td,
+#expensesSection td,
+#monthlySummarySection td,
+#finalSummarySection td,
+#flatYearlySummarySection td {
+  color:#26364d !important;
+  border:1px solid #e0e8f2 !important;
+  padding:11px !important;
+}
+
+#flatSection tbody tr:nth-child(even),
+#billingSection tbody tr:nth-child(even),
+#paymentSection tbody tr:nth-child(even),
+#historySection tbody tr:nth-child(even),
+#expensesSection tbody tr:nth-child(even),
+#monthlySummarySection tbody tr:nth-child(even),
+#finalSummarySection tbody tr:nth-child(even),
+#flatYearlySummarySection tbody tr:nth-child(even) {
+  background:var(--light) !important;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+  #flatSection,
+  #billingSection,
+  #paymentSection,
+  #historySection,
+  #expensesSection,
+  #monthlySummarySection,
+  #finalSummarySection,
+  #flatYearlySummarySection {
+    padding:14px !important;
+    margin:12px auto !important;
+  }
+
+  #flatSection table,
+  #billingSection table,
+  #paymentSection table,
+  #historySection table,
+  #expensesSection table,
+  #monthlySummarySection table,
+  #finalSummarySection table,
+  #flatYearlySummarySection table {
+    min-width:650px !important;
+  }
+}
+
 </style>
 
 </head>
