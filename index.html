@@ -32,6 +32,7 @@ Original file line number	Diff line number	Diff line change
  }
 }
  async function loadExpenseHistory(){
+
 async function loadExpenseHistory(){
  const box=document.getElementById("expenseHistory");
  const totalBox=document.getElementById("expenseTotal");
@@ -40,7 +41,6 @@ async function loadExpenseHistory(){
 
  const {data,error}=await db
   .from("society_expenses")
-  .select("expense_date,description,expense_category,amount")
   .select("id,expense_date,description,expense_category,amount")
   .order("expense_date",{ascending:false});
 
@@ -58,6 +58,7 @@ async function loadExpenseHistory(){
  <th>राशि</th>
  <th>Action</th>
  </tr></thead><tbody>`;
+
  data.forEach(item=>{
   total+=Number(item.amount);
   html+=`<tr>
@@ -65,17 +66,15 @@ async function loadExpenseHistory(){
   <td>${item.description}</td>
   <td>${item.expense_category}</td>
   <td>₹${Number(item.amount).toFixed(2)}</td>
-  <td>
-   <button onclick="deleteExpense('${item.id}')"
-   style="background:#dc2626;color:white;border:0;padding:7px 12px;border-radius:6px;cursor:pointer;">
-   Delete
-   </button>
-  </td>
+  <td><button onclick="deleteExpense('${item.id}')">Delete</button></td>
   </tr>`;
  });
+
  html+="</tbody></table>";
  box.innerHTML=html;
  totalBox.textContent="कुल खर्च: ₹"+total.toFixed(2);
+}
+
 }
 async function deleteExpense(expenseId){
  if(!confirm("क्या आप यह खर्च हमेशा के लिए Delete करना चाहते हैं?")){
