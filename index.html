@@ -1883,19 +1883,84 @@ main > section.card:not(#login):not(#resetBox):not(#dashboard) tbody tr:nth-chil
 <p id="resetMessage"></p>
 </section>
 
+
 <section class="card" id="dashboard">
-<h2>Welcome to Golden B2</h2>
-<p id="userInfo"></p>
-<button onclick="loadFlats()">Flat Master खोलें</button>
-<button onclick="openBilling()">Maintenance & Water Billing</button>
- <button onclick="openPayment()">Payment Entry – भुगतान जमा करें</button>
- <button onclick="loadPaymentHistory()">Payment History – भुगतान रिकॉर्ड</button>
- <button onclick="openExpenses()">Expenses – खर्चों का रिकॉर्ड</button>
- <button onclick="openMonthlySummary()">Monthly Summary – महीने का हिसाब</button>
- <button onclick="openFinalSummary()">Final Summary – पूरे साल का हिसाब</button>
- <button onclick="openFlatYearlySummary()">Flat-wise Yearly Summary – फ्लैट का सालाना हिसाब</button>
-<button onclick="logoutUser()">Logout</button>
+
+  <div class="golden-dashboard-header">
+    <div>
+      <h2>GOLDEN B2</h2>
+      <p>Society Management Portal</p>
+    </div>
+    <div class="golden-dashboard-crown">✦</div>
+  </div>
+
+  <div class="golden-welcome">
+    <h2>Welcome to Golden B2</h2>
+    <p id="userInfo"></p>
+  </div>
+
+  <div class="golden-dashboard-grid">
+
+    <button class="golden-menu-card blue" onclick="loadFlats()">
+      <span class="golden-menu-icon">🏢</span>
+      <span class="golden-menu-title">Flat Master</span>
+      <span class="golden-menu-subtitle">144 Flats Management</span>
+    </button>
+
+    <button class="golden-menu-card teal" onclick="openBilling()">
+      <span class="golden-menu-icon">📋</span>
+      <span class="golden-menu-title">Maintenance & Water</span>
+      <span class="golden-menu-subtitle">Monthly Billing</span>
+    </button>
+
+    <button class="golden-menu-card green" onclick="openPayment()">
+      <span class="golden-menu-icon">💰</span>
+      <span class="golden-menu-title">Payment Entry</span>
+      <span class="golden-menu-subtitle">भुगतान जमा करें</span>
+    </button>
+
+    <button class="golden-menu-card purple" onclick="loadPaymentHistory()">
+      <span class="golden-menu-icon">📜</span>
+      <span class="golden-menu-title">Payment History</span>
+      <span class="golden-menu-subtitle">भुगतान रिकॉर्ड</span>
+    </button>
+
+    <button class="golden-menu-card orange" onclick="openExpenses()">
+      <span class="golden-menu-icon">🧾</span>
+      <span class="golden-menu-title">Expenses</span>
+      <span class="golden-menu-subtitle">खर्चों का रिकॉर्ड</span>
+    </button>
+
+    <button class="golden-menu-card sky" onclick="openMonthlySummary()">
+      <span class="golden-menu-icon">📊</span>
+      <span class="golden-menu-title">Monthly Summary</span>
+      <span class="golden-menu-subtitle">महीने का हिसाब</span>
+    </button>
+
+    <button class="golden-menu-card gold" onclick="openFinalSummary()">
+      <span class="golden-menu-icon">🏆</span>
+      <span class="golden-menu-title">Final Summary</span>
+      <span class="golden-menu-subtitle">पूरे साल का हिसाब</span>
+    </button>
+
+    <button class="golden-menu-card rose" onclick="openFlatYearlySummary()">
+      <span class="golden-menu-icon">🏠</span>
+      <span class="golden-menu-title">Flat-wise Yearly</span>
+      <span class="golden-menu-subtitle">फ्लैट का सालाना हिसाब</span>
+    </button>
+
+  </div>
+
+  <button class="golden-logout" onclick="logoutUser()">
+    ↪ Logout
+  </button>
+
+  <div class="golden-footer">
+    GOLDEN B2 SOCIETY • MANAGEMENT PORTAL
+  </div>
+
 </section>
+
 <section class="card" id="flatYearlySummarySection" style="display:none">
 <h2>Flat-wise Yearly Summary – फ्लैट का सालाना हिसाब</h2>
 
