@@ -1247,6 +1247,176 @@ main section.card:not(#login):not(#resetBox):not(#dashboard) .table-container {
   }
 }
 
+/* ==========================================
+   GOLDEN B2 - PREMIUM COLOURFUL THEME
+   ========================================== */
+
+/* COMMON PROFESSIONAL DESIGN */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) {
+  --accent: #173b70;
+  --light: #edf4ff;
+  background: linear-gradient(145deg,#ffffff,var(--light)) !important;
+  border: 2px solid var(--accent) !important;
+  border-top: 6px solid var(--accent) !important;
+  border-radius: 18px !important;
+  padding: 24px !important;
+  margin: 22px auto !important;
+  box-shadow: 0 9px 25px #172b4d20 !important;
+  color: #26364d !important;
+  box-sizing: border-box !important;
+}
+
+/* SECTION 1 - FLAT MASTER */
+#flatSection {
+  --accent: #173b70;
+  --light: #edf4ff;
+}
+
+/* SECTION 2 - BILLING */
+#billingSection {
+  --accent: #087f8c;
+  --light: #e4f8f7;
+}
+
+/* SECTION 3 - PAYMENT ENTRY */
+#paymentSection {
+  --accent: #23845b;
+  --light: #e8f7ed;
+}
+
+/* SECTION 4 - PAYMENT HISTORY */
+#paymentHistorySection {
+  --accent: #6652a3;
+  --light: #f1edff;
+}
+
+/* SECTION 5 - EXPENSES */
+#expensesSection {
+  --accent: #c47b24;
+  --light: #fff5e5;
+}
+
+/* SECTION 6 - MONTHLY SUMMARY */
+#monthlySummarySection {
+  --accent: #2876b9;
+  --light: #eaf4ff;
+}
+
+/* SECTION 7 - FINAL SUMMARY */
+#finalSummarySection {
+  --accent: #a17a19;
+  --light: #fff8df;
+}
+
+/* SECTION 8 - FLAT YEARLY SUMMARY */
+#flatYearlySummarySection {
+  --accent: #a34f71;
+  --light: #fff0f5;
+}
+
+/* HEADINGS */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) h2 {
+  color: var(--accent,#173b70) !important;
+  border-bottom: 3px solid #d4ad55 !important;
+  padding-bottom: 13px !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) h3,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) h4 {
+  color: var(--accent,#173b70) !important;
+}
+
+/* LABELS */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) label {
+  color: var(--accent,#173b70) !important;
+  font-weight: 700 !important;
+  margin: 12px 0 7px !important;
+}
+
+/* INPUTS */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) input,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) select,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) textarea {
+  background: #ffffff !important;
+  color: #26364d !important;
+  border: 1.5px solid var(--accent,#b8cbe5) !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) input:focus,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) select:focus,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) textarea:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px #d4ad5550 !important;
+}
+
+/* BUTTONS */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) button {
+  background: linear-gradient(135deg,var(--accent,#173b70),#426fa5) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #d4ad55 !important;
+  border-radius: 10px !important;
+  padding: 12px 19px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 10px #172b4d20 !important;
+  transition: 0.25s ease !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) button:hover {
+  background: linear-gradient(135deg,#d4ad55,#f4d98e) !important;
+  color: #173b70 !important;
+  transform: translateY(-2px);
+}
+
+/* TABLES */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: #ffffff !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) th {
+  background: var(--accent,#173b70) !important;
+  color: #ffffff !important;
+  padding: 13px !important;
+  border: 1px solid #ffffff35 !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) td {
+  background: #ffffff !important;
+  color: #26364d !important;
+  padding: 11px !important;
+  border: 1px solid #e2e9f2 !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) tbody tr:nth-child(even) td {
+  background: var(--light,#edf4ff) !important;
+}
+
+/* RESPONSIVE MOBILE DESIGN */
+@media(max-width:650px) {
+  main > section.card:not(#login):not(#resetBox):not(#dashboard) {
+    padding: 14px !important;
+    margin: 12px auto !important;
+  }
+
+  main > section.card:not(#login):not(#resetBox):not(#dashboard) h2 {
+    font-size: 21px !important;
+  }
+
+  main > section.card:not(#login):not(#resetBox):not(#dashboard) table {
+    min-width: 650px !important;
+  }
+}
+
 </style>
 
 </head>
