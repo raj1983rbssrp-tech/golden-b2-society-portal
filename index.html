@@ -1,39 +1,3237 @@
-Commit 0d5c9fe
-raj1983rbssrp-tech
-raj1983rbssrp-tech
-authored
-5 minutes ago
-·
-·
-Verified
-Update index.html
-main
-1 parent 
-9701c57
- commit 
-0d5c9fe
-1 file changed
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden B2 Society Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script> 
 
-+64
--2
-Lines changed: 64 additions & 2 deletions
-File tree
-Filter files…
-index.html
-Search within code
+<style>
+
+/* ===== FLAT MASTER MODERN DESIGN ===== */
+
+#flatSection{
+ background:#f4faf6;
+ border:1px solid #dcece2;
+ border-radius:16px;
+ padding:25px;
+ box-shadow:0 5px 18px #123c3215;
+}
+
+#flatSection h2{
+ color:#14543e;
+ font-size:25px;
+ border-bottom:3px solid #d4ad55;
+ padding-bottom:15px;
+}
+
+#flatSection .small{
+ color:#647b70;
+ font-size:14px;
+}
+
+#flatSection .floor-title{
+ background:linear-gradient(135deg,#123c32,#21845f);
+ color:white;
+ padding:16px 20px;
+ border-radius:10px;
+ border-left:5px solid #d4ad55;
+ margin-top:25px;
+ box-shadow:0 3px 10px #123c3220;
+}
+
+#flatSection .tablewrap{
+ background:white;
+ border:1px solid #dcece2;
+ border-radius:12px;
+ overflow-x:auto;
+ box-shadow:0 3px 12px #123c3210;
+}
+
+#flatSection table{
+ width:100%;
+ min-width:750px;
+ border-collapse:separate;
+ border-spacing:0;
+}
+
+#flatSection th{
+ background:#e3f2e9;
+ color:#14543e;
+ padding:15px 12px;
+ font-size:14px;
+ border-bottom:2px solid #c8dfd0;
+}
+
+#flatSection td{
+ padding:11px;
+ border-bottom:1px solid #e7f0ea;
+ vertical-align:middle;
+}
+
+#flatSection tbody tr:nth-child(even){
+ background:#f7fbf8;
+}
+
+#flatSection tbody tr:hover{
+ background:#eaf6ee;
+}
+
+#flatSection td input,
+#flatSection td select{
+ width:100%;
+ min-width:120px;
+ box-sizing:border-box;
+ padding:11px;
+ border:1px solid #cbdcd2;
+ border-radius:7px;
+ background:white;
+ color:#18352b;
+}
+
+#flatSection td input:focus,
+#flatSection td select:focus{
+ outline:none;
+ border-color:#21845f;
+ box-shadow:0 0 0 3px #21845f20;
+}
+
+#flatSection button.save{
+ background:linear-gradient(135deg,#176b50,#21845f);
+ color:white;
+ padding:11px 20px;
+ border-radius:8px;
+ font-weight:bold;
+ border:0;
+}
+
+#flatSection button.save:hover{
+ background:#104b38;
+}
+
+@media(max-width:650px){
+ #flatSection{padding:13px;}
+ #flatSection h2{font-size:20px;}
+ #flatSection .floor-title{padding:13px;font-size:16px;}
+}
+
+/* ===== FLAT MASTER PREMIUM DESIGN ===== */
+
+#flatSection{
+ background:linear-gradient(135deg,#ffffff,#edf8f1);
+ border:2px solid #b9d9c5;
+ border-radius:18px;
+ padding:25px;
+ box-shadow:0 8px 25px #123c3220;
+}
+
+#flatSection h2{
+ color:#14543e;
+ font-size:26px;
+ padding-bottom:14px;
+ border-bottom:3px solid #d4ad55;
+}
+
+#flatSection .small{
+ color:#527264;
+ font-size:15px;
+}
+
+#flatSection #flatMessage{
+ color:#176b50;
+ font-weight:bold;
+}
+
+#flatSection #floorContainer h3,
+#flatSection #floorContainer h4,
+#flatSection #floorContainer .floor-title{
+ background:linear-gradient(120deg,#123c32,#21845f);
+ color:white;
+ padding:16px;
+ border-radius:10px;
+ border-left:5px solid #d4ad55;
+ margin-top:22px;
+}
+
+#flatSection #floorContainer .tablewrap{
+ background:white;
+ border:1px solid #c8dfd0;
+ border-radius:12px;
+ overflow-x:auto;
+ margin-bottom:22px;
+}
+
+#flatSection #floorContainer table{
+ width:100%;
+ min-width:750px;
+ border-collapse:collapse;
+ background:white;
+}
+
+#flatSection #floorContainer th{
+ background:#dcefe3;
+ color:#14543e;
+ padding:15px 12px;
+ border:1px solid #c8dfd0;
+}
+
+#flatSection #floorContainer td{
+ padding:12px;
+ border:1px solid #e0ebe4;
+}
+
+#flatSection #floorContainer tr:nth-child(even){
+ background:#f2f9f4;
+}
+
+#flatSection #floorContainer input,
+#flatSection #floorContainer select{
+ width:100%;
+ min-width:110px;
+ box-sizing:border-box;
+ padding:11px;
+ border:1px solid #b9d4c3;
+ border-radius:8px;
+ background:#fff;
+ color:#18352b;
+}
+
+#flatSection #floorContainer button{
+ background:linear-gradient(135deg,#176b50,#21845f);
+ color:white;
+ border:0;
+ border-radius:8px;
+ padding:11px 20px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 3px 8px #123c3225;
+}
+
+#flatSection #floorContainer button:hover{
+ background:#104b38;
+ transform:translateY(-2px);
+}
+
+@media(max-width:650px){
+ #flatSection{padding:14px;}
+ #flatSection h2{font-size:21px;}
+}
+
+/* ===== ALL PORTAL SECTIONS PREMIUM DESIGN ===== */
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard){
+ background:linear-gradient(135deg,#ffffff,#edf8f1);
+ border:2px solid #b9d9c5;
+ border-radius:18px;
+ padding:25px;
+ box-shadow:0 8px 25px #123c3220;
+ margin:22px auto;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) h2{
+ color:#14543e;
+ font-size:25px;
+ padding-bottom:14px;
+ border-bottom:3px solid #d4ad55;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) label{
+ display:block;
+ color:#14543e;
+ font-weight:bold;
+ margin:14px 0 7px;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) input,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) select,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) textarea{
+ box-sizing:border-box;
+ padding:12px;
+ border:1px solid #b9d4c3;
+ border-radius:8px;
+ background:white;
+ color:#18352b;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) input:focus,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) select:focus,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) textarea:focus{
+ outline:none;
+ border-color:#21845f;
+ box-shadow:0 0 0 3px #21845f20;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) button{
+ background:linear-gradient(135deg,#176b50,#21845f);
+ color:white;
+ border:0;
+ border-radius:8px;
+ padding:12px 20px;
+ margin:7px 5px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 3px 8px #123c3225;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) button:hover{
+ filter:brightness(1.12);
+ transform:translateY(-2px);
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) table{
+ width:100%;
+ border-collapse:collapse;
+ background:white;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) th{
+ background:#dcefe3;
+ color:#14543e;
+ padding:13px;
+ border:1px solid #c8dfd0;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) td{
+ padding:11px;
+ border:1px solid #e0ebe4;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) tr:nth-child(even){
+ background:#f2f9f4;
+}
+
+@media(max-width:650px){
+ main > section.card:not(#login):not(#resetBox):not(#dashboard){
+  padding:14px;
+ }
+ main > section.card:not(#login):not(#resetBox):not(#dashboard) h2{
+  font-size:21px;
+ }
+}
+
+/* ===== BILLING SECTION PREMIUM DESIGN ===== */
+
+#billingSection{
+ background:linear-gradient(135deg,#ffffff,#edf8f1) !important;
+ border:2px solid #b9d9c5 !important;
+ border-radius:18px !important;
+ padding:25px !important;
+ box-shadow:0 8px 25px #123c3220 !important;
+}
+
+#billingSection h2{
+ color:#14543e !important;
+ border-bottom:3px solid #d4ad55;
+ padding-bottom:14px;
+}
+
+#billingSection label{
+ display:block;
+ color:#14543e;
+ font-weight:bold;
+ margin:15px 0 8px;
+}
+
+#billingSection select{
+ padding:13px;
+ border:1px solid #b9d4c3;
+ border-radius:8px;
+ background:white;
+ color:#18352b;
+ min-width:220px;
+}
+
+#billingSection button{
+ background:linear-gradient(135deg,#176b50,#21845f) !important;
+ color:white !important;
+ border:0;
+ border-radius:8px;
+ padding:13px 22px;
+ margin:12px 5px;
+ font-weight:bold;
+ box-shadow:0 3px 8px #123c3225;
+}
+
+#billingSection .tablewrap{
+ background:white;
+ border:1px solid #b9d9c5;
+ border-radius:12px;
+ overflow-x:auto;
+}
+
+#billingSection table{
+ width:100%;
+ border-collapse:collapse;
+}
+
+#billingSection th{
+ background:#dcefe3 !important;
+ color:#14543e !important;
+ padding:14px;
+}
+
+#billingSection td{
+ padding:11px;
+ border:1px solid #e0ebe4;
+}
+
+/* =====================================
+   GOLDEN B2 SOCIETY - COMPLETE PREMIUM THEME
+   ===================================== */
+
+/* PAGE BACKGROUND */
+body{
+ font-family:Arial,sans-serif !important;
+ background:#f0f7f3 !important;
+ color:#18352b !important;
+}
+
+/* HEADER */
+header{
+ background:linear-gradient(120deg,#123c32,#176b50,#168aad) !important;
+ color:white !important;
+ border-bottom:5px solid #d4ad55 !important;
+ box-shadow:0 5px 18px #123c3240 !important;
+}
+
+header h1{
+ color:white !important;
+ text-shadow:0 2px 5px #0005 !important;
+}
+
+header p{
+ color:#fff2c6 !important;
+}
+
+/* ALL PORTAL SECTIONS */
+section.card:not(#login):not(#resetBox):not(#dashboard){
+ background:linear-gradient(135deg,#ffffff,#edf8f1) !important;
+ border:2px solid #b9d9c5 !important;
+ border-radius:18px !important;
+ padding:25px !important;
+ margin:22px auto !important;
+ box-shadow:0 8px 25px #123c3220 !important;
+ color:#18352b !important;
+}
+
+/* SECTION HEADINGS */
+section.card:not(#login):not(#resetBox):not(#dashboard) h2{
+ color:#14543e !important;
+ font-size:25px !important;
+ border-bottom:3px solid #d4ad55 !important;
+ padding-bottom:14px !important;
+ margin-bottom:20px !important;
+}
+
+section.card:not(#login):not(#resetBox):not(#dashboard) h3,
+section.card:not(#login):not(#resetBox):not(#dashboard) h4{
+ color:#176b50 !important;
+}
+
+/* LABELS */
+section.card:not(#login):not(#resetBox):not(#dashboard) label{
+ display:block;
+ color:#14543e !important;
+ font-weight:bold !important;
+ margin:14px 0 7px !important;
+}
+
+/* INPUTS AND SELECTS */
+section.card:not(#login):not(#resetBox):not(#dashboard) input,
+section.card:not(#login):not(#resetBox):not(#dashboard) select,
+section.card:not(#login):not(#resetBox):not(#dashboard) textarea{
+ box-sizing:border-box !important;
+ padding:12px !important;
+ border:1px solid #b9d4c3 !important;
+ border-radius:8px !important;
+ background:white !important;
+ color:#18352b !important;
+ max-width:100%;
+}
+
+section.card:not(#login):not(#resetBox):not(#dashboard) input:focus,
+section.card:not(#login):not(#resetBox):not(#dashboard) select:focus,
+section.card:not(#login):not(#resetBox):not(#dashboard) textarea:focus{
+ outline:none !important;
+ border-color:#21845f !important;
+ box-shadow:0 0 0 3px #21845f20 !important;
+}
+
+/* ALL SECTION BUTTONS */
+section.card:not(#login):not(#resetBox):not(#dashboard) button{
+ background:linear-gradient(135deg,#176b50,#21845f) !important;
+ color:white !important;
+ border:0 !important;
+ border-radius:9px !important;
+ padding:12px 20px !important;
+ margin:7px 5px !important;
+ font-weight:bold !important;
+ cursor:pointer !important;
+ box-shadow:0 3px 8px #123c3225 !important;
+ transition:all .2s ease !important;
+}
+
+section.card:not(#login):not(#resetBox):not(#dashboard) button:hover{
+ filter:brightness(1.12) !important;
+ transform:translateY(-2px) !important;
+ box-shadow:0 6px 13px #123c3230 !important;
+}
+
+/* TABLE CONTAINERS */
+section.card:not(#login):not(#resetBox):not(#dashboard) .tablewrap,
+section.card:not(#login):not(#resetBox):not(#dashboard) #floorContainer{
+ background:white !important;
+ border:1px solid #b9d9c5 !important;
+ border-radius:12px !important;
+ overflow-x:auto !important;
+}
+
+/* ALL TABLES */
+section.card:not(#login):not(#resetBox):not(#dashboard) table{
+ width:100% !important;
+ border-collapse:collapse !important;
+ background:white !important;
+ color:#18352b !important;
+}
+
+section.card:not(#login):not(#resetBox):not(#dashboard) th{
+ background:#dcefe3 !important;
+ color:#14543e !important;
+ padding:13px !important;
+ border:1px solid #c8dfd0 !important;
+ text-align:left;
+}
+
+section.card:not(#login):not(#resetBox):not(#dashboard) td{
+ padding:11px !important;
+ border:1px solid #e0ebe4 !important;
+}
+
+section.card:not(#login):not(#resetBox):not(#dashboard) tbody tr:nth-child(even){
+ background:#f2f9f4 !important;
+}
+
+section.card:not(#login):not(#resetBox):not(#dashboard) tbody tr:hover{
+ background:#e5f3e9 !important;
+}
+
+/* STATUS AND MESSAGE AREAS */
+section.card:not(#login):not(#resetBox):not(#dashboard) p.small{
+ color:#557064 !important;
+}
+
+section.card:not(#login):not(#resetBox):not(#dashboard) #flatMessage,
+section.card:not(#login):not(#resetBox):not(#dashboard) #billingMessage{
+ color:#176b50 !important;
+ font-weight:bold !important;
+}
+
+/* FLAT MASTER */
+#flatSection{
+ background:linear-gradient(135deg,#ffffff,#edf8f1) !important;
+}
+
+#flatSection #floorContainer h3,
+#flatSection #floorContainer h4{
+ color:#14543e !important;
+}
+
+/* BILLING */
+#billingSection select{
+ min-width:220px;
+}
+
+/* DASHBOARD - KEEP COLORFUL */
+#dashboard{
+ background:linear-gradient(135deg,#ffffff,#e8f5ee,#eaf3ff) !important;
+ border:2px solid #c8e4d3 !important;
+ border-radius:18px !important;
+ box-shadow:0 8px 25px #123c3220 !important;
+}
+
+#dashboard h2{
+ color:#14543e !important;
+ border-bottom:3px solid #f4c542 !important;
+}
+
+#dashboard #userInfo{
+ background:#e5f2ea !important;
+ color:#14543e !important;
+ border-left:5px solid #d4ad55 !important;
+ border-radius:8px !important;
+}
+
+/* LOGIN - KEEP SIMPLE */
+#login,
+#resetBox{
+ background:white !important;
+ border:1px solid #ddd !important;
+ border-radius:8px !important;
+ box-shadow:none !important;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:650px){
+ header h1{
+  font-size:23px !important;
+ }
+
+ section.card:not(#login):not(#resetBox):not(#dashboard){
+  padding:15px !important;
+  margin:12px auto !important;
+ }
+
+ section.card:not(#login):not(#resetBox):not(#dashboard) table{
+  min-width:650px;
+ }
+}
+
+/* =====================================
+   GOLDEN B2 SOCIETY - PREMIUM THEME
+   GREEN + WHITE + GOLD
+===================================== */
+
+/* MAIN SECTION DESIGN */
+main > section.card:not(#login):not(#resetBox) {
+  background: linear-gradient(135deg, #ffffff, #edf8f1) !important;
+  border: 2px solid #b9d9c5 !important;
+  border-radius: 18px !important;
+  padding: 25px !important;
+  margin: 22px auto !important;
+  box-shadow: 0 8px 25px #123c3220 !important;
+  color: #18352b !important;
+}
+
+/* SECTION HEADINGS */
+main > section.card:not(#login):not(#resetBox) h2 {
+  color: #14543e !important;
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  padding-bottom: 14px !important;
+  border-bottom: 3px solid #d4ad55 !important;
+}
+
+/* SUB HEADINGS */
+main > section.card:not(#login):not(#resetBox) h3,
+main > section.card:not(#login):not(#resetBox) h4 {
+  color: #176b50 !important;
+  font-weight: 700 !important;
+}
+
+/* PARAGRAPHS */
+main > section.card:not(#login):not(#resetBox) p {
+  color: #526b5e;
+}
+
+/* INPUTS AND DROPDOWNS */
+main > section.card:not(#login):not(#resetBox) input,
+main > section.card:not(#login):not(#resetBox) select,
+main > section.card:not(#login):not(#resetBox) textarea {
+  background: #ffffff !important;
+  color: #18352b !important;
+  border: 1px solid #b9d4c3 !important;
+  border-radius: 9px !important;
+  padding: 11px !important;
+  box-sizing: border-box !important;
+  max-width: 100%;
+}
+
+main > section.card:not(#login):not(#resetBox) input:focus,
+main > section.card:not(#login):not(#resetBox) select:focus,
+main > section.card:not(#login):not(#resetBox) textarea:focus {
+  outline: none !important;
+  border-color: #21845f !important;
+  box-shadow: 0 0 0 3px #21845f25 !important;
+}
+
+/* ALL SECTION BUTTONS */
+main > section.card:not(#login):not(#resetBox) button {
+  background: linear-gradient(135deg, #176b50, #21845f) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 9px !important;
+  padding: 11px 19px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: 0 3px 9px #123c3225 !important;
+  transition: 0.2s ease !important;
+}
+
+main > section.card:not(#login):not(#resetBox) button:hover {
+  background: linear-gradient(135deg, #104b38, #176b50) !important;
+  transform: translateY(-2px);
+}
+
+main > section.card:not(#login):not(#resetBox) button:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}
+
+/* TABLE DESIGN */
+main > section.card:not(#login):not(#resetBox) table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+main > section.card:not(#login):not(#resetBox) th {
+  background: #dcefe3 !important;
+  color: #14543e !important;
+  padding: 13px 11px !important;
+  border: 1px solid #c8dfd0 !important;
+  font-weight: 700;
+}
+
+main > section.card:not(#login):not(#resetBox) td {
+  padding: 11px !important;
+  border: 1px solid #e0ebe4 !important;
+  color: #294b3c;
+}
+
+main > section.card:not(#login):not(#resetBox) tbody tr:nth-child(even) {
+  background: #f2f9f4 !important;
+}
+
+main > section.card:not(#login):not(#resetBox) tbody tr:hover {
+  background: #e5f4e9 !important;
+}
+
+/* TABLE CONTAINERS */
+main > section.card:not(#login):not(#resetBox) .tablewrap,
+main > section.card:not(#login):not(#resetBox) .table-container {
+  background: #ffffff;
+  border: 1px solid #c8dfd0;
+  border-radius: 12px;
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+
+/* FLAT MASTER FLOOR HEADINGS */
+#flatSection .floor-title {
+  background: linear-gradient(120deg, #123c32, #21845f) !important;
+  color: #ffffff !important;
+  padding: 16px !important;
+  border-left: 5px solid #d4ad55 !important;
+  border-radius: 10px !important;
+  margin-top: 22px !important;
+}
+
+/* DASHBOARD DESIGN */
+#dashboard {
+  background: linear-gradient(135deg, #ffffff, #edf8f1) !important;
+  border: 2px solid #b9d9c5 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 25px #123c3220 !important;
+}
+
+#dashboard h2 {
+  color: #14543e !important;
+  border-bottom: 3px solid #d4ad55 !important;
+  padding-bottom: 14px;
+}
+
+#dashboard button {
+  background: linear-gradient(135deg, #123c32, #21845f) !important;
+  color: white !important;
+  border: 1px solid #d4ad55 !important;
+  border-radius: 10px !important;
+  padding: 13px 18px !important;
+  font-weight: bold !important;
+  margin: 5px !important;
+}
+
+#dashboard button:hover {
+  background: linear-gradient(135deg, #d4ad55, #b58b35) !important;
+  color: #123c32 !important;
+}
+
+/* SUCCESS AND ERROR MESSAGES */
+main > section.card:not(#login):not(#resetBox) .success {
+  color: #176b50 !important;
+  font-weight: bold;
+}
+
+main > section.card:not(#login):not(#resetBox) .error {
+  color: #b42318 !important;
+  font-weight: bold;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 650px) {
+  main > section.card:not(#login):not(#resetBox) {
+    padding: 14px !important;
+    margin: 12px auto !important;
+  }
+
+  main > section.card:not(#login):not(#resetBox) h2 {
+    font-size: 20px !important;
+  }
+
+  main > section.card:not(#login):not(#resetBox) table {
+    min-width: 650px;
+  }
+
+  #dashboard button {
+    width: 100%;
+    margin: 5px 0 !important;
+  }
+}
+
+/* =====================================
+   GOLDEN B2 - ROYAL BLUE PREMIUM THEME
+===================================== */
+
+:root {
+  --royal: #173b70;
+  --blue: #245ca5;
+  --light-blue: #edf4ff;
+  --gold: #d4ad55;
+  --white: #ffffff;
+  --text: #23364f;
+}
+
+/* PAGE BACKGROUND */
+body {
+  background: linear-gradient(135deg,#eaf1fb,#f8faff,#e8eef8) !important;
+  color: var(--text) !important;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(120deg,#10294f,#245ca5,#173b70) !important;
+  color: white !important;
+  border-bottom: 4px solid var(--gold) !important;
+  box-shadow: 0 5px 18px #10294f35 !important;
+}
+
+/* LOGIN AND RESET PASSWORD */
+#login,
+#resetBox {
+  display: none;
+  background: linear-gradient(145deg,#ffffff,#edf4ff) !important;
+  border: 2px solid #d4ad55 !important;
+  border-radius: 20px !important;
+  padding: 28px !important;
+  box-shadow: 0 10px 30px #173b7030 !important;
+  color: #23364f !important;
+}
+
+#login h2,
+#resetBox h2 {
+  color: #173b70 !important;
+  border-bottom: 3px solid #d4ad55 !important;
+  padding-bottom: 14px !important;
+}
+
+#login input,
+#resetBox input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px !important;
+  margin: 8px 0 !important;
+  border: 1px solid #b8cbe5 !important;
+  border-radius: 9px !important;
+  background: white !important;
+  color: #173b70 !important;
+}
+
+#login input:focus,
+#resetBox input:focus {
+  outline: none !important;
+  border-color: #245ca5 !important;
+  box-shadow: 0 0 0 3px #245ca525 !important;
+}
+
+#login button,
+#resetBox button {
+  background: linear-gradient(135deg,#173b70,#3474bd) !important;
+  color: white !important;
+  border: 1px solid #d4ad55 !important;
+  border-radius: 9px !important;
+  padding: 12px 20px !important;
+  font-weight: bold !important;
+  cursor: pointer;
+  margin: 5px !important;
+}
+
+#login button:hover,
+#resetBox button:hover {
+  background: linear-gradient(135deg,#d4ad55,#f0cf7b) !important;
+  color: #173b70 !important;
+}
+
+/* ALL PORTAL SECTIONS */
+main > section.card:not(#login):not(#resetBox) {
+  background: linear-gradient(145deg,#ffffff,#edf4ff) !important;
+  border: 2px solid #c3d4ed !important;
+  border-radius: 18px !important;
+  padding: 25px !important;
+  margin: 22px auto !important;
+  box-shadow: 0 8px 25px #173b701c !important;
+  color: #23364f !important;
+}
+
+/* SECTION HEADINGS */
+main > section.card:not(#login):not(#resetBox) h2 {
+  color: #173b70 !important;
+  border-bottom: 3px solid #d4ad55 !important;
+  padding-bottom: 14px !important;
+  font-weight: bold !important;
+}
+
+main > section.card:not(#login):not(#resetBox) h3,
+main > section.card:not(#login):not(#resetBox) h4 {
+  color: #245ca5 !important;
+}
+
+/* INPUTS */
+main > section.card:not(#login):not(#resetBox) input,
+main > section.card:not(#login):not(#resetBox) select,
+main > section.card:not(#login):not(#resetBox) textarea {
+  background: #ffffff !important;
+  color: #173b70 !important;
+  border: 1px solid #b8cbe5 !important;
+  border-radius: 9px !important;
+  padding: 11px !important;
+  box-sizing: border-box !important;
+  max-width: 100%;
+}
+
+/* BUTTONS */
+main > section.card:not(#login):not(#resetBox) button {
+  background: linear-gradient(135deg,#173b70,#3474bd) !important;
+  color: white !important;
+  border: 1px solid #d4ad55 !important;
+  border-radius: 9px !important;
+  padding: 11px 19px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  box-shadow: 0 3px 9px #173b7025 !important;
+}
+
+main > section.card:not(#login):not(#resetBox) button:hover {
+  background: linear-gradient(135deg,#d4ad55,#f0cf7b) !important;
+  color: #173b70 !important;
+}
+
+/* TABLES */
+main > section.card:not(#login):not(#resetBox) table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+main > section.card:not(#login):not(#resetBox) th {
+  background: #dce8f8 !important;
+  color: #173b70 !important;
+  padding: 13px !important;
+  border: 1px solid #c3d4ed !important;
+}
+
+main > section.card:not(#login):not(#resetBox) td {
+  padding: 11px !important;
+  border: 1px solid #e0e9f5 !important;
+  color: #23364f !important;
+}
+
+main > section.card:not(#login):not(#resetBox) tbody tr:nth-child(even) {
+  background: #f4f7fc !important;
+}
+
+main > section.card:not(#login):not(#resetBox) tbody tr:hover {
+  background: #e8f0fc !important;
+}
+
+/* TABLE WRAPPERS */
+main > section.card:not(#login):not(#resetBox) .tablewrap,
+main > section.card:not(#login):not(#resetBox) .table-container {
+  background: white !important;
+  border: 1px solid #c3d4ed !important;
+  border-radius: 12px !important;
+  overflow-x: auto;
+}
+
+/* FLOOR HEADINGS */
+#flatSection .floor-title {
+  background: linear-gradient(120deg,#10294f,#3474bd) !important;
+  color: white !important;
+  border-left: 5px solid #d4ad55 !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+}
+
+/* DASHBOARD */
+#dashboard {
+  background: linear-gradient(145deg,#ffffff,#edf4ff) !important;
+  border: 2px solid #c3d4ed !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 25px #173b7020 !important;
+}
+
+#dashboard h2 {
+  color: #173b70 !important;
+  border-bottom: 3px solid #d4ad55 !important;
+}
+
+#dashboard button {
+  background: linear-gradient(135deg,#173b70,#3474bd) !important;
+  color: white !important;
+  border: 1px solid #d4ad55 !important;
+  border-radius: 10px !important;
+  padding: 13px 18px !important;
+  font-weight: bold !important;
+}
+
+#dashboard button:hover {
+  background: linear-gradient(135deg,#d4ad55,#f0cf7b) !important;
+  color: #173b70 !important;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+  #login,#resetBox {
+    padding: 17px !important;
+  }
+
+  main > section.card:not(#login):not(#resetBox) {
+    padding: 14px !important;
+    margin: 12px auto !important;
+  }
+
+  main > section.card:not(#login):not(#resetBox) h2 {
+    font-size: 20px !important;
+  }
+
+  main > section.card:not(#login):not(#resetBox) table {
+    min-width: 650px;
+  }
+
+  #dashboard button {
+    width: 100%;
+    margin: 5px 0 !important;
+  }
+}
+/* LOGIN AND RESET ROYAL THEME */
+#login.card,
+#resetBox.card {
+  background: linear-gradient(135deg,#ffffff,#dce8f8) !important;
+  border: 3px solid #d4ad55 !important;
+  border-radius: 20px !important;
+  padding: 28px !important;
+  box-shadow: 0 10px 30px #173b7030 !important;
+  color: #23364f !important;
+}
+
+#login h2,
+#resetBox h2 {
+  color: #173b70 !important;
+  border-bottom: 3px solid #d4ad55 !important;
+  padding-bottom: 14px !important;
+}
+
+#login input,
+#resetBox input {
+  background: #ffffff !important;
+  border: 2px solid #245ca5 !important;
+  border-radius: 9px !important;
+  padding: 13px !important;
+  color: #173b70 !important;
+}
+
+#login button,
+#resetBox button {
+  background: #173b70 !important;
+  color: #ffffff !important;
+  border: 2px solid #d4ad55 !important;
+  border-radius: 9px !important;
+  padding: 13px 20px !important;
+  font-weight: bold !important;
+}
  
-‎index.html‎
-+64
--2
-Lines changed: 64 additions & 2 deletions
-Original file line number	Diff line number	Diff line change
-@@ -3245,22 +3245,84 @@ <h2>Final Summary – पूरे साल का हिसाब</h2>
+/* ===== GOLDEN B2 - ALL 8 SECTIONS SAME ROYAL BLUE DESIGN ===== */
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) {
+  background: linear-gradient(145deg,#ffffff,#edf4ff) !important;
+  border: 2px solid #c3d4ed !important;
+  border-radius: 18px !important;
+  padding: 25px !important;
+  margin: 22px auto !important;
+  box-shadow: 0 8px 25px #173b701c !important;
+  color: #23364f !important;
+  box-sizing: border-box !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) h2 {
+  color: #173b70 !important;
+  border-bottom: 3px solid #d4ad55 !important;
+  padding-bottom: 14px !important;
+  font-weight: bold !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) h3,
+main section.card:not(#login):not(#resetBox):not(#dashboard) h4 {
+  color: #245ca5 !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) label {
+  color: #173b70 !important;
+  font-weight: bold !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) input,
+main section.card:not(#login):not(#resetBox):not(#dashboard) select,
+main section.card:not(#login):not(#resetBox):not(#dashboard) textarea {
+  background: #ffffff !important;
+  color: #173b70 !important;
+  border: 1px solid #b8cbe5 !important;
+  border-radius: 9px !important;
+  padding: 11px !important;
+  box-sizing: border-box !important;
+  max-width: 100%;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) input:focus,
+main section.card:not(#login):not(#resetBox):not(#dashboard) select:focus,
+main section.card:not(#login):not(#resetBox):not(#dashboard) textarea:focus {
+  outline: none !important;
+  border-color: #245ca5 !important;
+  box-shadow: 0 0 0 3px #245ca525 !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) button {
+  background: linear-gradient(135deg,#173b70,#3474bd) !important;
+  color: #ffffff !important;
+  border: 1px solid #d4ad55 !important;
+  border-radius: 9px !important;
+  padding: 11px 19px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  box-shadow: 0 3px 9px #173b7025 !important;
+  transition: 0.2s ease !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) button:hover {
+  background: linear-gradient(135deg,#d4ad55,#f0cf7b) !important;
+  color: #173b70 !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) th {
+  background: #dce8f8 !important;
+  color: #173b70 !important;
+  padding: 13px !important;
+  border: 1px solid #c3d4ed !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) td {
+  padding: 11px !important;
+  border: 1px solid #e0e9f5 !important;
+  color: #23364f !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) tbody tr:nth-child(even) {
+  background: #f4f7fc !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) tbody tr:hover {
+  background: #e8f0fc !important;
+}
+
+main section.card:not(#login):not(#resetBox):not(#dashboard) .tablewrap,
+main section.card:not(#login):not(#resetBox):not(#dashboard) .table-container {
+  background: #ffffff !important;
+  border: 1px solid #c3d4ed !important;
+  border-radius: 12px !important;
+  overflow-x: auto !important;
+}
+
+@media(max-width:650px) {
+  main section.card:not(#login):not(#resetBox):not(#dashboard) {
+    padding: 14px !important;
+    margin: 12px auto !important;
+  }
+
+  main section.card:not(#login):not(#resetBox):not(#dashboard) table {
+    min-width: 650px;
+  }
+}
+
+/* ===== EXPENSES SECTION - ROYAL BLUE GOLD DESIGN ===== */
+
+#expensesSection {
+  background: linear-gradient(145deg,#ffffff,#edf4ff) !important;
+  border: 2px solid #c3d4ed !important;
+  border-radius: 18px !important;
+  padding: 25px !important;
+  margin: 22px auto !important;
+  box-shadow: 0 8px 25px #173b701c !important;
+  color: #23364f !important;
+  box-sizing: border-box !important;
+}
+
+#expensesSection h2 {
+  color: #173b70 !important;
+  border-bottom: 3px solid #d4ad55 !important;
+  padding-bottom: 14px !important;
+}
+
+#expensesSection h3 {
+  color: #245ca5 !important;
+}
+
+#expensesSection label {
+  display: block !important;
+  color: #173b70 !important;
+  font-weight: bold !important;
+  margin: 14px 0 7px !important;
+}
+
+#expensesSection input,
+#expensesSection select {
+  background: #ffffff !important;
+  color: #173b70 !important;
+  border: 1px solid #b8cbe5 !important;
+  border-radius: 9px !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+}
+
+#expensesSection button {
+  background: linear-gradient(135deg,#173b70,#3474bd) !important;
+  color: white !important;
+  border: 1px solid #d4ad55 !important;
+  border-radius: 9px !important;
+  padding: 12px 20px !important;
+  font-weight: bold !important;
+}
+
+#expensesSection #expenseTotal {
+  color: #173b70 !important;
+  font-weight: bold !important;
+  background: #dce8f8 !important;
+  padding: 14px !important;
+  border-radius: 9px !important;
+}
+
+#expensesSection table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: white !important;
+}
+
+#expensesSection th {
+  background: #dce8f8 !important;
+  color: #173b70 !important;
+  padding: 13px !important;
+  border: 1px solid #c3d4ed !important;
+}
+
+#expensesSection td {
+  padding: 11px !important;
+  border: 1px solid #e0e9f5 !important;
+  color: #23364f !important;
+}
+
+@media(max-width:650px) {
+  #expensesSection {
+    padding: 14px !important;
+  }
+}
+
+/* ==========================================
+   GOLDEN B2 - PREMIUM COLOURFUL THEME
+   ========================================== */
+
+/* COMMON PROFESSIONAL DESIGN */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) {
+  --accent: #173b70;
+  --light: #edf4ff;
+  background: linear-gradient(145deg,#ffffff,var(--light)) !important;
+  border: 2px solid var(--accent) !important;
+  border-top: 6px solid var(--accent) !important;
+  border-radius: 18px !important;
+  padding: 24px !important;
+  margin: 22px auto !important;
+  box-shadow: 0 9px 25px #172b4d20 !important;
+  color: #26364d !important;
+  box-sizing: border-box !important;
+}
+
+/* SECTION 1 - FLAT MASTER */
+#flatSection {
+  --accent: #173b70;
+  --light: #edf4ff;
+}
+
+/* SECTION 2 - BILLING */
+#billingSection {
+  --accent: #087f8c;
+  --light: #e4f8f7;
+}
+
+/* SECTION 3 - PAYMENT ENTRY */
+#paymentSection {
+  --accent: #23845b;
+  --light: #e8f7ed;
+}
+
+/* SECTION 4 - PAYMENT HISTORY */
+#paymentHistorySection {
+  --accent: #6652a3;
+  --light: #f1edff;
+}
+
+/* SECTION 5 - EXPENSES */
+#expensesSection {
+  --accent: #c47b24;
+  --light: #fff5e5;
+}
+
+/* SECTION 6 - MONTHLY SUMMARY */
+#monthlySummarySection {
+  --accent: #2876b9;
+  --light: #eaf4ff;
+}
+
+/* SECTION 7 - FINAL SUMMARY */
+#finalSummarySection {
+  --accent: #a17a19;
+  --light: #fff8df;
+}
+
+/* SECTION 8 - FLAT YEARLY SUMMARY */
+#flatYearlySummarySection {
+  --accent: #a34f71;
+  --light: #fff0f5;
+}
+
+/* HEADINGS */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) h2 {
+  color: var(--accent,#173b70) !important;
+  border-bottom: 3px solid #d4ad55 !important;
+  padding-bottom: 13px !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) h3,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) h4 {
+  color: var(--accent,#173b70) !important;
+}
+
+/* LABELS */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) label {
+  color: var(--accent,#173b70) !important;
+  font-weight: 700 !important;
+  margin: 12px 0 7px !important;
+}
+
+/* INPUTS */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) input,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) select,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) textarea {
+  background: #ffffff !important;
+  color: #26364d !important;
+  border: 1.5px solid var(--accent,#b8cbe5) !important;
+  border-radius: 10px !important;
+  padding: 12px !important;
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) input:focus,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) select:focus,
+main > section.card:not(#login):not(#resetBox):not(#dashboard) textarea:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px #d4ad5550 !important;
+}
+
+/* BUTTONS */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) button {
+  background: linear-gradient(135deg,var(--accent,#173b70),#426fa5) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #d4ad55 !important;
+  border-radius: 10px !important;
+  padding: 12px 19px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 10px #172b4d20 !important;
+  transition: 0.25s ease !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) button:hover {
+  background: linear-gradient(135deg,#d4ad55,#f4d98e) !important;
+  color: #173b70 !important;
+  transform: translateY(-2px);
+}
+
+/* TABLES */
+main > section.card:not(#login):not(#resetBox):not(#dashboard) table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: #ffffff !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) th {
+  background: var(--accent,#173b70) !important;
+  color: #ffffff !important;
+  padding: 13px !important;
+  border: 1px solid #ffffff35 !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) td {
+  background: #ffffff !important;
+  color: #26364d !important;
+  padding: 11px !important;
+  border: 1px solid #e2e9f2 !important;
+}
+
+main > section.card:not(#login):not(#resetBox):not(#dashboard) tbody tr:nth-child(even) td {
+  background: var(--light,#edf4ff) !important;
+}
+
+/* RESPONSIVE MOBILE DESIGN */
+@media(max-width:650px) {
+  main > section.card:not(#login):not(#resetBox):not(#dashboard) {
+    padding: 14px !important;
+    margin: 12px auto !important;
+  }
+
+  main > section.card:not(#login):not(#resetBox):not(#dashboard) h2 {
+    font-size: 21px !important;
+  }
+
+  main > section.card:not(#login):not(#resetBox):not(#dashboard) table {
+    min-width: 650px !important;
+  }
+}
+
+/* ===== GOLDEN B2 PREMIUM PROFESSIONAL THEME ===== */
+
+/* COMMON DESIGN */
+#flatSection,
+#billingSection,
+#paymentSection,
+#historySection,
+#expensesSection,
+#monthlySummarySection,
+#finalSummarySection,
+#flatYearlySummarySection {
+  border-radius: 20px !important;
+  padding: 25px !important;
+  margin: 22px auto !important;
+  box-shadow: 0 10px 28px rgba(20,40,80,.13) !important;
+  box-sizing: border-box !important;
+}
+
+/* DIFFERENT COLOURS */
+#flatSection {
+  --accent:#174a8b;
+  --light:#eaf2ff;
+}
+
+#billingSection {
+  --accent:#087f8c;
+  --light:#e4f8f6;
+}
+
+#paymentSection {
+  --accent:#218653;
+  --light:#e8f7ed;
+}
+
+#historySection {
+  --accent:#7250a5;
+  --light:#f1ebff;
+}
+
+#expensesSection {
+  --accent:#c47b24;
+  --light:#fff3df;
+}
+
+#monthlySummarySection {
+  --accent:#2676bd;
+  --light:#e8f3ff;
+}
+
+#finalSummarySection {
+  --accent:#a17a19;
+  --light:#fff7df;
+}
+
+#flatYearlySummarySection {
+  --accent:#a34f71;
+  --light:#ffedf3;
+}
+
+/* COLOURFUL BACKGROUNDS */
+#flatSection,
+#billingSection,
+#paymentSection,
+#historySection,
+#expensesSection,
+#monthlySummarySection,
+#finalSummarySection,
+#flatYearlySummarySection {
+  background:linear-gradient(145deg,#ffffff,var(--light)) !important;
+  border:2px solid var(--accent) !important;
+  border-top:7px solid var(--accent) !important;
+}
+
+/* HEADINGS */
+#flatSection h2,
+#billingSection h2,
+#paymentSection h2,
+#historySection h2,
+#expensesSection h2,
+#monthlySummarySection h2,
+#finalSummarySection h2,
+#flatYearlySummarySection h2 {
+  color:var(--accent) !important;
+  font-weight:800 !important;
+  border-bottom:3px solid #d4ad55 !important;
+  padding-bottom:13px !important;
+}
+
+/* LABELS */
+#flatSection label,
+#billingSection label,
+#paymentSection label,
+#historySection label,
+#expensesSection label,
+#monthlySummarySection label,
+#finalSummarySection label,
+#flatYearlySummarySection label {
+  color:var(--accent) !important;
+  font-weight:700 !important;
+}
+
+/* INPUTS AND DROPDOWNS */
+#flatSection input,
+#billingSection input,
+#paymentSection input,
+#historySection input,
+#expensesSection input,
+#monthlySummarySection input,
+#finalSummarySection input,
+#flatYearlySummarySection input,
+#flatSection select,
+#billingSection select,
+#paymentSection select,
+#historySection select,
+#expensesSection select,
+#monthlySummarySection select,
+#finalSummarySection select,
+#flatYearlySummarySection select {
+  background:#ffffff !important;
+  color:#26364d !important;
+  border:1.5px solid var(--accent) !important;
+  border-radius:10px !important;
+  padding:11px !important;
+}
+
+/* BUTTONS */
+#flatSection button,
+#billingSection button,
+#paymentSection button,
+#historySection button,
+#expensesSection button,
+#monthlySummarySection button,
+#finalSummarySection button,
+#flatYearlySummarySection button {
+  background:linear-gradient(135deg,var(--accent),#426fa5) !important;
+  color:#ffffff !important;
+  border:1.5px solid #d4ad55 !important;
+  border-radius:10px !important;
+  padding:12px 20px !important;
+  font-weight:700 !important;
+  cursor:pointer !important;
+  box-shadow:0 4px 10px #173b7025 !important;
+}
+
+#flatSection button:hover,
+#billingSection button:hover,
+#paymentSection button:hover,
+#historySection button:hover,
+#expensesSection button:hover,
+#monthlySummarySection button:hover,
+#finalSummarySection button:hover,
+#flatYearlySummarySection button:hover {
+  background:linear-gradient(135deg,#d4ad55,#f5d991) !important;
+  color:#173b70 !important;
+}
+
+/* TABLES */
+#flatSection table,
+#billingSection table,
+#paymentSection table,
+#historySection table,
+#expensesSection table,
+#monthlySummarySection table,
+#finalSummarySection table,
+#flatYearlySummarySection table {
+  width:100% !important;
+  border-collapse:collapse !important;
+  background:#ffffff !important;
+}
+
+#flatSection th,
+#billingSection th,
+#paymentSection th,
+#historySection th,
+#expensesSection th,
+#monthlySummarySection th,
+#finalSummarySection th,
+#flatYearlySummarySection th {
+  background:var(--accent) !important;
+  color:#ffffff !important;
+  padding:13px !important;
+  border:1px solid #ffffff40 !important;
+}
+
+#flatSection td,
+#billingSection td,
+#paymentSection td,
+#historySection td,
+#expensesSection td,
+#monthlySummarySection td,
+#finalSummarySection td,
+#flatYearlySummarySection td {
+  color:#26364d !important;
+  border:1px solid #e0e8f2 !important;
+  padding:11px !important;
+}
+
+#flatSection tbody tr:nth-child(even),
+#billingSection tbody tr:nth-child(even),
+#paymentSection tbody tr:nth-child(even),
+#historySection tbody tr:nth-child(even),
+#expensesSection tbody tr:nth-child(even),
+#monthlySummarySection tbody tr:nth-child(even),
+#finalSummarySection tbody tr:nth-child(even),
+#flatYearlySummarySection tbody tr:nth-child(even) {
+  background:var(--light) !important;
+}
+
+/* MOBILE */
+@media(max-width:650px) {
+  #flatSection,
+  #billingSection,
+  #paymentSection,
+  #historySection,
+  #expensesSection,
+  #monthlySummarySection,
+  #finalSummarySection,
+  #flatYearlySummarySection {
+    padding:14px !important;
+    margin:12px auto !important;
+  }
+
+  #flatSection table,
+  #billingSection table,
+  #paymentSection table,
+  #historySection table,
+  #expensesSection table,
+  #monthlySummarySection table,
+  #finalSummarySection table,
+  #flatYearlySummarySection table {
+    min-width:650px !important;
+  }
+}
+
+/* GOLDEN B2 PERMANENT SECTION BORDER FIX */
+
+#flatSection,
+#billingSection,
+#paymentSection,
+#historySection,
+#expensesSection,
+#monthlySummarySection,
+#finalSummarySection,
+#flatYearlySummarySection {
+  border: 3px solid var(--accent, #174a8b) !important;
+  border-top: 8px solid var(--accent, #174a8b) !important;
+  border-radius: 20px !important;
+  box-sizing: border-box !important;
+}
+
+/* ===== GOLDEN B2 PREMIUM UI DESIGN ===== */
+
+#flatSection,
+#billingSection,
+#paymentSection,
+#historySection,
+#expensesSection,
+#monthlySummarySection,
+#finalSummarySection,
+#flatYearlySummarySection {
+  border-radius: 20px !important;
+  padding: 25px !important;
+  box-shadow: 0 12px 30px rgba(20,40,80,.12) !important;
+  transition: box-shadow .25s ease, transform .25s ease !important;
+  overflow: visible;
+}
+
+#flatSection:hover,
+#billingSection:hover,
+#paymentSection:hover,
+#historySection:hover,
+#expensesSection:hover,
+#monthlySummarySection:hover,
+#finalSummarySection:hover,
+#flatYearlySummarySection:hover {
+  box-shadow: 0 16px 36px rgba(20,40,80,.18) !important;
+}
+
+#flatSection h2,
+#billingSection h2,
+#paymentSection h2,
+#historySection h2,
+#expensesSection h2,
+#monthlySummarySection h2,
+#finalSummarySection h2,
+#flatYearlySummarySection h2 {
+  font-size: 23px !important;
+  letter-spacing: .3px;
+  padding-bottom: 14px !important;
+}
+
+/* PREMIUM BUTTONS */
+#flatSection button,
+#billingSection button,
+#paymentSection button,
+#historySection button,
+#expensesSection button,
+#monthlySummarySection button,
+#finalSummarySection button,
+#flatYearlySummarySection button {
+  background: var(--accent) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 11px 20px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,.13) !important;
+  transition: .2s ease !important;
+}
+
+#flatSection button:hover,
+#billingSection button:hover,
+#paymentSection button:hover,
+#historySection button:hover,
+#expensesSection button:hover,
+#monthlySummarySection button:hover,
+#finalSummarySection button:hover,
+#flatYearlySummarySection button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+/* PREMIUM TABLES */
+#flatSection table,
+#billingSection table,
+#paymentSection table,
+#historySection table,
+#expensesSection table,
+#monthlySummarySection table,
+#finalSummarySection table,
+#flatYearlySummarySection table {
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: white !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,.07);
+}
+
+#flatSection th,
+#billingSection th,
+#paymentSection th,
+#historySection th,
+#expensesSection th,
+#monthlySummarySection th,
+#finalSummarySection th,
+#flatYearlySummarySection th {
+  background: var(--accent) !important;
+  color: white !important;
+  padding: 13px 10px !important;
+  font-weight: 700 !important;
+  text-align: center;
+}
+
+#flatSection td,
+#billingSection td,
+#paymentSection td,
+#historySection td,
+#expensesSection td,
+#monthlySummarySection td,
+#finalSummarySection td,
+#flatYearlySummarySection td {
+  padding: 11px 10px !important;
+  border-bottom: 1px solid #e8edf4 !important;
+  color: #26364d;
+}
+
+#flatSection tr:nth-child(even),
+#billingSection tr:nth-child(even),
+#paymentSection tr:nth-child(even),
+#historySection tr:nth-child(even),
+#expensesSection tr:nth-child(even),
+#monthlySummarySection tr:nth-child(even),
+#finalSummarySection tr:nth-child(even),
+#flatYearlySummarySection tr:nth-child(even) {
+  background: #f5f8fc;
+}
+
+/* INPUT FOCUS */
+#flatSection input:focus,
+#billingSection input:focus,
+#paymentSection input:focus,
+#historySection input:focus,
+#expensesSection input:focus,
+#monthlySummarySection input:focus,
+#finalSummarySection input:focus,
+#flatYearlySummarySection input:focus,
+#flatSection select:focus,
+#billingSection select:focus,
+#paymentSection select:focus,
+#historySection select:focus,
+#expensesSection select:focus,
+#monthlySummarySection select:focus,
+#finalSummarySection select:focus,
+#flatYearlySummarySection select:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(38,118,189,.15) !important;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width:768px) {
+  #flatSection,
+  #billingSection,
+  #paymentSection,
+  #historySection,
+  #expensesSection,
+  #monthlySummarySection,
+  #finalSummarySection,
+  #flatYearlySummarySection {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+
+  #flatSection h2,
+  #billingSection h2,
+  #paymentSection h2,
+  #historySection h2,
+  #expensesSection h2,
+  #monthlySummarySection h2,
+  #finalSummarySection h2,
+  #flatYearlySummarySection h2 {
+    font-size: 19px !important;
+  }
+}
+
+/* ===== GOLDEN B2 LUXURY DASHBOARD ===== */
+
+#dashboard {
+  background:linear-gradient(145deg,#0d2342,#173e68) !important;
+  border:2px solid #d4ad55 !important;
+  border-radius:25px !important;
+  padding:28px !important;
+  box-shadow:0 18px 45px rgba(10,30,60,.25) !important;
+}
+
+.golden-dashboard-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.2);
+  padding-bottom:18px;
+  margin-bottom:22px;
+}
+
+.golden-dashboard-header h2 {
+  color:#f3cf79 !important;
+  font-size:27px !important;
+  margin:0 !important;
+  letter-spacing:2px;
+}
+
+.golden-dashboard-header p {
+  color:#d7e5f5;
+  margin:5px 0 0;
+}
+
+.golden-dashboard-crown {
+  color:#f3cf79;
+  font-size:42px;
+}
+
+.golden-welcome {
+  text-align:center;
+  margin:20px 0 28px;
+}
+
+.golden-welcome h2 {
+  color:#ffffff !important;
+  font-size:25px !important;
+}
+
+.golden-welcome p {
+  color:#f3cf79 !important;
+  font-weight:600;
+}
+
+.golden-dashboard-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:18px;
+}
+
+.golden-menu-card {
+  min-height:155px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:9px !important;
+  padding:18px 10px !important;
+  border:2px solid rgba(255,255,255,.65) !important;
+  border-radius:18px !important;
+  color:white !important;
+  cursor:pointer !important;
+  box-shadow:0 8px 18px rgba(0,0,0,.18) !important;
+  transition:transform .25s ease,box-shadow .25s ease !important;
+}
+
+.golden-menu-card:hover {
+  transform:translateY(-6px) !important;
+  box-shadow:0 14px 25px rgba(0,0,0,.27) !important;
+}
+
+.golden-menu-icon {
+  font-size:32px;
+}
+
+.golden-menu-title {
+  font-size:16px;
+  font-weight:800;
+  text-align:center;
+}
+
+.golden-menu-subtitle {
+  font-size:12px;
+  text-align:center;
+  opacity:.95;
+}
+
+.golden-menu-card.blue {background:linear-gradient(135deg,#174a8b,#367ac6) !important;}
+.golden-menu-card.teal {background:linear-gradient(135deg,#087f8c,#20aaa6) !important;}
+.golden-menu-card.green {background:linear-gradient(135deg,#167447,#35a76b) !important;}
+.golden-menu-card.purple {background:linear-gradient(135deg,#65439b,#9670cb) !important;}
+.golden-menu-card.orange {background:linear-gradient(135deg,#b66b19,#e6a33e) !important;}
+.golden-menu-card.sky {background:linear-gradient(135deg,#2676bd,#55a8dc) !important;}
+.golden-menu-card.gold {background:linear-gradient(135deg,#98701c,#d4ad55) !important;}
+.golden-menu-card.rose {background:linear-gradient(135deg,#963e63,#d16d91) !important;}
+
+.golden-logout {
+  display:block !important;
+  margin:25px auto 10px !important;
+  padding:12px 35px !important;
+  border-radius:12px !important;
+  background:linear-gradient(135deg,#a83245,#d34b5e) !important;
+  color:#fff !important;
+  border:1px solid #f1c4ca !important;
+  font-weight:800 !important;
+}
+
+.golden-footer {
+  text-align:center;
+  color:#e8c978;
+  font-size:11px;
+  letter-spacing:1.5px;
+  margin-top:20px;
+}
+
+@media(max-width:850px) {
+  .golden-dashboard-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:480px) {
+  #dashboard {padding:15px !important;}
+  .golden-dashboard-grid {gap:10px;}
+  .golden-menu-card {min-height:135px !important;}
+  .golden-menu-title {font-size:14px;}
+}
+
+/* ===== GOLDEN B2 PRINT RECEIPT ONLY ===== */
+
+@media print {
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #receiptBox,
+  #receiptBox * {
+    visibility: visible !important;
+  }
+
+  #receiptBox {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 25px !important;
+    background: #ffffff !important;
+    color: #172033 !important;
+    border: 2px solid #d4ad55 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+  }
+
+  #receiptBox button,
+  #receiptBox .no-print {
+    display: none !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+}
+
+/* ===== GOLDEN B2 PREMIUM RECEIPT DESIGN ===== */
+@media screen {
+
+  #receiptBox {
+    background: linear-gradient(145deg,#ffffff,#edf4ff) !important;
+    border: 3px solid #d4ad55 !important;
+    border-top: 8px solid #173b70 !important;
+    border-radius: 20px !important;
+    padding: 22px !important;
+    box-shadow: 0 12px 30px rgba(23,59,112,.18) !important;
+  }
+
+  #receiptContent {
+    max-width: 700px !important;
+    background: #ffffff !important;
+    border: 2px solid #d4ad55 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 5px 18px rgba(23,59,112,.10) !important;
+    color: #23364f !important;
+  }
+
+  #receiptContent > div:first-child {
+    background: linear-gradient(135deg,#10294f,#245ca5,#173b70) !important;
+    border-bottom: 4px solid #d4ad55 !important;
+    border-radius: 9px 9px 0 0 !important;
+    padding: 20px !important;
+  }
+
+  #receiptContent > div:first-child h1,
+  #receiptContent > div:first-child p {
+    color: #ffffff !important;
+  }
+
+  #receiptContent h3 {
+    color: #173b70 !important;
+    border-bottom: 2px solid #d4ad55 !important;
+    padding-bottom: 9px !important;
+  }
+
+  #receiptContent p {
+    color: #26364d !important;
+  }
+
+  #receiptContent > div[style*="TOTAL AMOUNT"] {
+    background: linear-gradient(135deg,#edf4ff,#fff7df) !important;
+    border: 1px solid #d4ad55 !important;
+  }
+
+  #receiptContent #receiptAmount {
+    color: #173b70 !important;
+    font-size: 30px !important;
+    font-weight: 800 !important;
+  }
+
+  #receiptBox button {
+    border: 2px solid #d4ad55 !important;
+    border-radius: 10px !important;
+    padding: 12px 22px !important;
+    font-weight: bold !important;
+    box-shadow: 0 4px 10px rgba(23,59,112,.15) !important;
+  }
+
+}
+
+/* ===== GOLDEN B2 LUXURY LOGIN PAGE ===== */
+
+body {
+  background:
+    radial-gradient(circle at top left,#dce8fa 0%,transparent 40%),
+    linear-gradient(135deg,#edf2fa,#ffffff,#e5edf9) !important;
+}
+
+header {
+  background:linear-gradient(120deg,#0b1d38,#173b70,#245ca5) !important;
+  color:#fff !important;
+  border-bottom:5px solid #d4ad55 !important;
+  padding:28px 15px !important;
+  text-align:center !important;
+  box-shadow:0 8px 25px rgba(11,29,56,.25) !important;
+}
+
+header h1 {
+  color:#f3d58b !important;
+  font-size:30px !important;
+  letter-spacing:2px !important;
+  margin:0 0 8px !important;
+}
+
+header p {
+  color:#e5edf9 !important;
+  margin:0 !important;
+}
+
+#login {
+  display:none;
+  width:calc(100% - 36px) !important;
+  max-width:440px !important;
+  box-sizing:border-box !important;
+  margin:65px auto !important;
+  padding:35px 30px !important;
+  background:linear-gradient(145deg,#ffffff,#edf3fc) !important;
+  border:2px solid #d4ad55 !important;
+  border-top:8px solid #173b70 !important;
+  border-radius:22px !important;
+  box-shadow:0 18px 45px rgba(23,59,112,.20) !important;
+  text-align:center !important;
+}
+
+#login h2 {
+  color:#173b70 !important;
+  font-size:25px !important;
+  font-weight:800 !important;
+  padding-bottom:16px !important;
+  margin:0 0 22px !important;
+  border-bottom:3px solid #d4ad55 !important;
+}
+
+#login input {
+  width:100% !important;
+  box-sizing:border-box !important;
+  padding:15px !important;
+  margin:10px 0 !important;
+  border:1px solid #b8cbe5 !important;
+  border-radius:10px !important;
+  background:#fff !important;
+  color:#173b70 !important;
+  font-size:15px !important;
+}
+
+#login input:focus {
+  outline:none !important;
+  border:2px solid #245ca5 !important;
+  box-shadow:0 0 0 4px rgba(36,92,165,.12) !important;
+}
+
+#login button {
+  padding:13px 22px !important;
+  margin:12px 5px 0 !important;
+  border:1px solid #d4ad55 !important;
+  border-radius:10px !important;
+  background:linear-gradient(135deg,#10294f,#245ca5) !important;
+  color:#fff !important;
+  font-weight:800 !important;
+  cursor:pointer !important;
+  box-shadow:0 5px 13px rgba(16,41,79,.20) !important;
+}
+
+#login button:hover {
+  background:linear-gradient(135deg,#d4ad55,#f0cf7b) !important;
+  color:#10294f !important;
+  transform:translateY(-2px);
+}
+
+#login #message {
+  color:#173b70 !important;
+  font-weight:700 !important;
+  margin-top:15px !important;
+}
+
+@media(max-width:500px) {
+  #login {
+    margin:35px auto !important;
+    padding:25px 18px !important;
+  }
+
+  header h1 {
+    font-size:23px !important;
+  }
+
+  #login button {
+    width:100% !important;
+    margin:8px 0 !important;
+  }
+}
+
+/* ===== GOLDEN B2 8 DIFFERENT PREMIUM CARD COLORS ===== */
+
+#dashboard .golden-menu-card.blue {
+  background:linear-gradient(135deg,#123b78,#347bc9) !important;
+}
+
+#dashboard .golden-menu-card.teal {
+  background:linear-gradient(135deg,#006b70,#20aaa6) !important;
+}
+
+#dashboard .golden-menu-card.green {
+  background:linear-gradient(135deg,#12643d,#36a66b) !important;
+}
+
+#dashboard .golden-menu-card.purple {
+  background:linear-gradient(135deg,#50317e,#9670cb) !important;
+}
+
+#dashboard .golden-menu-card.orange {
+  background:linear-gradient(135deg,#a95613,#e9a43e) !important;
+}
+
+#dashboard .golden-menu-card.sky {
+  background:linear-gradient(135deg,#176da9,#55b2df) !important;
+}
+
+#dashboard .golden-menu-card.gold {
+  background:linear-gradient(135deg,#846016,#d4ad55) !important;
+}
+
+#dashboard .golden-menu-card.rose {
+  background:linear-gradient(135deg,#873653,#d16d91) !important;
+}
+
+/* Gold Border and Premium Shadow */
+#dashboard .golden-menu-card {
+  border:2px solid #f3d58b !important;
+  border-radius:18px !important;
+  color:#ffffff !important;
+  box-shadow:0 8px 20px rgba(0,0,0,.22) !important;
+}
+
+</style>
+
+</head>
+<body>
+<header>
+<h1>Golden B2 Society Portal</h1>
+<p>Society Maintenance & Water Management</p>
+</header>
+<main>
+<section class="card" id="login">
+<h2>Admin / Staff Login</h2>
+<input id="email" type="email" placeholder="Login Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="loginUser()">Login</button>
+<button onclick="forgotPassword()">Forgot Password?</button>
+<p id="message"></p>
+</section>
+
+<section class="card" id="resetBox" style="display:none">
+<h2>नया Password बनाएँ</h2>
+<input id="newPassword" type="password" placeholder="New Password">
+<input id="confirmPassword" type="password" placeholder="Confirm Password">
+<button onclick="updatePassword()">Update Password</button>
+<p id="resetMessage"></p>
+</section>
+
+
+<section class="card" id="dashboard" style="display:none">
+
+  <div class="golden-dashboard-header">
+    <div>
+      <h2>GOLDEN B2</h2>
+      <p>Society Management Portal</p>
+    </div>
+    <div class="golden-dashboard-crown">✦</div>
+  </div>
+
+  <div class="golden-welcome">
+    <h2>Welcome to Golden B2</h2>
+    <p id="userInfo"></p>
+  </div>
+
+  <div class="golden-dashboard-grid">
+
+    <button class="golden-menu-card blue" onclick="loadFlats()">
+      <span class="golden-menu-icon">🏢</span>
+      <span class="golden-menu-title">Flat Master</span>
+      <span class="golden-menu-subtitle">144 Flats Management</span>
+    </button>
+
+    <button class="golden-menu-card teal" onclick="openBilling()">
+      <span class="golden-menu-icon">📋</span>
+      <span class="golden-menu-title">Maintenance & Water</span>
+      <span class="golden-menu-subtitle">Monthly Billing</span>
+    </button>
+
+    <button class="golden-menu-card green" onclick="openPayment()">
+      <span class="golden-menu-icon">💰</span>
+      <span class="golden-menu-title">Payment Entry</span>
+      <span class="golden-menu-subtitle">भुगतान जमा करें</span>
+    </button>
+
+    <button class="golden-menu-card purple" onclick="loadPaymentHistory()">
+      <span class="golden-menu-icon">📜</span>
+      <span class="golden-menu-title">Payment History</span>
+      <span class="golden-menu-subtitle">भुगतान रिकॉर्ड</span>
+    </button>
+
+    <button class="golden-menu-card orange" onclick="openExpenses()">
+      <span class="golden-menu-icon">🧾</span>
+      <span class="golden-menu-title">Expenses</span>
+      <span class="golden-menu-subtitle">खर्चों का रिकॉर्ड</span>
+    </button>
+
+    <button class="golden-menu-card sky" onclick="openMonthlySummary()">
+      <span class="golden-menu-icon">📊</span>
+      <span class="golden-menu-title">Monthly Summary</span>
+      <span class="golden-menu-subtitle">महीने का हिसाब</span>
+    </button>
+
+    <button class="golden-menu-card gold" onclick="openFinalSummary()">
+      <span class="golden-menu-icon">🏆</span>
+      <span class="golden-menu-title">Final Summary</span>
+      <span class="golden-menu-subtitle">पूरे साल का हिसाब</span>
+    </button>
+
+    <button class="golden-menu-card rose" onclick="openFlatYearlySummary()">
+      <span class="golden-menu-icon">🏠</span>
+      <span class="golden-menu-title">Flat-wise Yearly</span>
+      <span class="golden-menu-subtitle">फ्लैट का सालाना हिसाब</span>
+    </button>
+
+  </div>
+
+  <button class="golden-logout" onclick="logoutUser()">
+    ↪ Logout
+  </button>
+
+  <div class="golden-footer">
+    GOLDEN B2 SOCIETY • MANAGEMENT PORTAL
+  </div>
+
+</section>
+
+<section class="card" id="flatYearlySummarySection" style="display:none">
+<h2>Flat-wise Yearly Summary – फ्लैट का सालाना हिसाब</h2>
+
+<label>Financial Year चुनें:</label>
+<select id="flatYearlySummaryYear">
+<option value="2026">2026-27</option>
+<option value="2027">2027-28</option>
+<option value="2028">2028-29</option>
+<option value="2029">2029-30</option>
+</select>
+
+<button onclick="loadFlatYearlySummary()">Search</button>
+
+<p id="flatYearlySummaryMessage"></p>
+<div id="flatYearlySummaryResult"></div>
+</section>
+<section class="card" id="flatSection" style="display:none">
+<h2>Flat Master – Floor Wise (144 Flats)</h2>
+<p class="small">हर फ्लोर के नीचे Owner Name, Mobile Number और Status Edit करके Save करें।</p>
+<p id="flatMessage"></p>
+<div id="floorContainer"></div>
+</section>
+ <section class="card" id="billingSection" style="display:none">
+<h2>Maintenance & Water Billing</h2>
+
+<label>Month चुनें:</label>
+<select id="billingMonth">
+<option value="2026-04-01">April 2026</option>
+<option value="2026-05-01">May 2026</option>
+<option value="2026-06-01">June 2026</option>
+<option value="2026-07-01">July 2026</option>
+<option value="2026-08-01">August 2026</option>
+<option value="2026-09-01">September 2026</option>
+<option value="2026-10-01">October 2026</option>
+<option value="2026-11-01">November 2026</option>
+<option value="2026-12-01">December 2026</option>
+<option value="2027-01-01">January 2027</option>
+<option value="2027-02-01">February 2027</option>
+<option value="2027-03-01">March 2027</option>
+</select>
+
+<button onclick="loadBilling()">Load Bills</button>
+<p id="billingMessage"></p>
+<div id="billingContainer" class="tablewrap"></div>
+</section>
+ <section class="card" id="paymentSection" style="display:none">
+<h2>Payment Entry – भुगतान जमा करें</h2>
+
+<label>Flat Number</label>
+<select id="paymentFlat"></select>
+
+<label>Charge Type</label>
+<select id="paymentType">
+<option value="maintenance">Maintenance</option>
+<option value="water">Water</option>
+</select>
+
+<label>Month</label>
+<select id="paymentMonth">
+<option value="2026-04-01">April 2026</option>
+<option value="2026-05-01">May 2026</option>
+<option value="2026-06-01">June 2026</option>
+<option value="2026-07-01">July 2026</option>
+<option value="2026-08-01">August 2026</option>
+<option value="2026-09-01">September 2026</option>
+<option value="2026-10-01">October 2026</option>
+<option value="2026-11-01">November 2026</option>
+<option value="2026-12-01">December 2026</option>
+<option value="2027-01-01">January 2027</option>
+<option value="2027-02-01">February 2027</option>
+<option value="2027-03-01">March 2027</option>
+</select>
+
+<label>जमा राशि (₹)</label>
+<input id="paymentAmount" type="number" min="1" step="0.01" placeholder="Amount">
+
+<label>Payment Mode</label>
+<select id="paymentMode">
+<option value="Cash">Cash</option>
+<option value="UPI">UPI</option>
+<option value="Bank Transfer">Bank Transfer</option>
+<option value="Cheque">Cheque</option>
+</select>
+
+<label>Payment Date</label>
+<input id="paymentDate" type="date">
+
+<label>Receipt Number</label>
+<input id="receiptNo" type="text"
+ placeholder="Automatic Receipt Number"
+ readonly>
+
+<button onclick="savePayment()">Save Payment</button>
+<p id="paymentMessage"></p>
+</section>
+ <section class="card" id="receiptBox" style="display:none">
+ 
+<div id="receiptContent" style="max-width:700px;margin:20px auto;padding:30px;border:2px solid #1e3a5f;border-radius:12px;background:#fff;color:#222;font-family:Arial,sans-serif">
+
+ <div style="text-align:center;border-bottom:3px solid #1e3a5f;padding-bottom:15px">
+  <h1 style="margin:0;color:#1e3a5f">GOLDEN B2 SOCIETY</h1>
+  <p style="margin:6px 0">PAYMENT RECEIPT</p>
+  <p style="margin:0;font-size:13px">Official Payment Acknowledgement</p>
+ </div>
+
+ <div style="display:flex;justify-content:space-between;gap:15px;margin:22px 0">
+  <div><strong>Receipt Number</strong><p id="receiptNumber"></p></div>
+  <div><strong>Payment Date</strong><p id="receiptDate"></p></div>
+ </div>
+
+ <h3 style="color:#1e3a5f;border-bottom:1px solid #ddd;padding-bottom:8px">Member Details</h3>
+ <p id="receiptFlat"></p>
+ <p id="receiptOwner"></p>
+
+ <h3 style="color:#1e3a5f;border-bottom:1px solid #ddd;padding-bottom:8px">Payment Details</h3>
+ <p id="receiptType"></p>
+ <p id="receiptMonth"></p>
+ <p id="receiptMode"></p>
+
+ <div style="margin-top:25px;padding:18px;background:#eef4fa;border-radius:8px;text-align:center">
+  <p style="margin:0">TOTAL AMOUNT RECEIVED</p>
+  <h2 id="receiptAmount" style="margin:8px 0;color:#1e3a5f"></h2>
+ </div>
+
+ <p style="text-align:center;margin-top:30px">धन्यवाद! आपका भुगतान प्राप्त हुआ।</p>
+ <p style="text-align:right;margin-top:35px">Authorized Signature<br>Golden B2 Society</p>
+
+</div>
+
+ 
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0">
+
+ <button onclick="window.print()" style="background:#1e3a5f;color:white;padding:12px 20px;border:0;border-radius:6px">
+  Print Receipt
+ </button>
+
+
+
+
+
+ 
+
+ <button onclick="sendReceiptWhatsApp()" style="background:#128c7e;color:white;padding:12px 20px;border:0;border-radius:6px">
+  Send on WhatsApp
+ </button>
+
+</div>
+</section>
+ <section class="card" id="historySection" style="display:none">
+<h2>Payment History – भुगतान रिकॉर्ड</h2>
+
+<label>Month चुनें</label>
+<select id="historyMonth">
+<option value="2026-04-01">April 2026</option>
+<option value="2026-05-01">May 2026</option>
+<option value="2026-06-01">June 2026</option>
+<option value="2026-07-01">July 2026</option>
+<option value="2026-08-01">August 2026</option>
+<option value="2026-09-01">September 2026</option>
+<option value="2026-10-01">October 2026</option>
+<option value="2026-11-01">November 2026</option>
+<option value="2026-12-01">December 2026</option>
+<option value="2027-01-01">January 2027</option>
+<option value="2027-02-01">February 2027</option>
+<option value="2027-03-01">March 2027</option>
+</select>
+
+<button onclick="loadPaymentHistory()">Search Payments</button>
+<p id="historyMessage"></p>
+<div id="historyContainer" class="tablewrap"></div>
+</section>
+ <section class="card" id="expensesSection" style="display:none;">
+  <h2>Expenses – खर्चों का रिकॉर्ड</h2>
+
+  <label>खर्च की तारीख</label>
+  <input type="date" id="expenseDate">
+
+  <label>खर्च का विवरण</label>
+  <input type="text" id="expenseDescription" placeholder="जैसे बिजली बिल">
+
+  <label>खर्च की कैटेगरी</label>
+  <select id="expenseCategory">
+    <option value="">कैटेगरी चुनें</option>
+    <option value="Electricity">बिजली</option>
+    <option value="Water">पानी</option>
+    <option value="Cleaning">सफाई</option>
+    <option value="Repair">मरम्मत</option>
+    <option value="Security">सिक्योरिटी</option>
+    <option value="Other">अन्य</option>
+  </select>
+
+  <label>खर्च की राशि (₹)</label>
+  <input type="number" id="expenseAmount" min="1" placeholder="राशि लिखें">
+
+  <button onclick="saveExpense()">Save Expense – खर्च सेव करें</button>
+
+  <p id="expenseMessage"></p>
+  <h3>Expense History – खर्चों की सूची</h3>
+
+<p id="expenseTotal">कुल खर्च: ₹0.00</p>
+
+<div id="expenseHistory"></div>
+</section>
+ <section id="monthlySummarySection" style="display:none;">
+  <h2>Monthly Summary – महीने का हिसाब</h2>
+
+  <label>Financial Year चुनें</label>
+  <select id="summaryYear">
+    <option value="2026">2026-27</option>
+    <option value="2027">2027-28</option>
+    <option value="2028">2028-29</option>
+    <option value="2029">2029-30</option>
+  </select>
+
+  <label>Month चुनें</label>
+  <select id="summaryMonth">
+    <option value="04">April</option>
+    <option value="05">May</option>
+    <option value="06">June</option>
+    <option value="07">July</option>
+    <option value="08">August</option>
+    <option value="09">September</option>
+    <option value="10">October</option>
+    <option value="11">November</option>
+    <option value="12">December</option>
+    <option value="01">January</option>
+    <option value="02">February</option>
+    <option value="03">March</option>
+  </select>
+
+  <button onclick="loadMonthlySummary()">Search Summary</button>
+
+  <div id="monthlySummaryMessage"></div>
+  <div id="monthlySummaryResult"></div>
+</section>
+ <section id="finalSummarySection" style="display:none;">
+  <h2>Final Summary – पूरे साल का हिसाब</h2>
+
+  <label>Financial Year चुनें</label>
+  <select id="finalSummaryYear">
+    <option value="2026">2026-27</option>
+    <option value="2027">2027-28</option>
+    <option value="2028">2028-29</option>
+    <option value="2029">2029-30</option>
+  </select>
+
+  <button onclick="loadFinalSummary()">Search Final Summary</button>
+
+  <div id="finalSummaryMessage"></div>
+  <div id="finalSummaryResult"></div>
+</section>
+</main>
+
+<script>
+const SUPABASE_URL="https://xlyhzsfdbbgffjuqppsh.supabase.co";
+const SUPABASE_KEY="sb_publishable_tAoAv2i266hNwwtsOE8QAQ_9IWvPvc9";
+const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+
+async function loginUser(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const msg=document.getElementById("message");
+
+ try {
+   msg.style.color="#333";
+   msg.textContent="Login हो रहा है...";
+
+   const {data,error}=await db.auth.signInWithPassword({
+     email,
+     password
+     });
+
+   if(error){
+     msg.style.color="red";
+     msg.textContent="Login Error: "+error.message;
+     return;
+   }
+
+   msg.style.color="green";
+   msg.textContent="Login सफल हुआ!";
+
+   showDashboard(data.user);
+
+ } catch(error) {
+   msg.style.color="red";
+   msg.textContent="Error: "+error.message;
+ }
+}
+
+
+async function forgotPassword(){
+ const email=document.getElementById("email").value.trim();
+ const msg=document.getElementById("message");
+ if(!email){msg.textContent="पहले Email डालें";return;}
+ msg.textContent="Email भेजा जा रहा है...";
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+ msg.textContent=error?error.message:"Recovery Email भेज दिया गया है। Gmail चेक करें।";
+}
+
+db.auth.onAuthStateChange((event)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  document.getElementById("login").style.display="none";
+  document.getElementById("dashboard").style.display="none";
+  document.getElementById("flatSection").style.display="none";
+  document.getElementById("resetBox").style.display="block";
+ }
+});
+
+async function updatePassword(){
+ const p1=document.getElementById("newPassword").value;
+ const p2=document.getElementById("confirmPassword").value;
+ const msg=document.getElementById("resetMessage");
+ if(p1.length<6){msg.textContent="कम से कम 6 अक्षर का Password डालें";return;}
+ if(p1!==p2){msg.textContent="दोनों Password एक जैसे नहीं हैं";return;}
+ const {error}=await db.auth.updateUser({password:p1});
+ if(error){msg.textContent=error.message;return;}
+ msg.style.color="green";
+ msg.textContent="Password सफलतापूर्वक बदल गया। अब Login करें।";
+ await db.auth.signOut();
+ setTimeout(()=>{
+  document.getElementById("resetBox").style.display="none";
+  document.getElementById("login").style.display="block";
+ },2000);
+}
+
+function showDashboard(user){
+ document.getElementById("login").style.display="none";
+ document.getElementById("resetBox").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ document.getElementById("userInfo").textContent="Login: "+user.email;
+}
+
+async function loadFlats(){
+ const section=document.getElementById("flatSection");
+ const container=document.getElementById("floorContainer");
+ const msg=document.getElementById("flatMessage");
+ section.style.display="block";
+ container.replaceChildren();
+ msg.style.color="#b42318";
+ msg.textContent="Flats लोड हो रहे हैं...";
+
+ const {data,error}=await db.from("flats")
+ .select("flat_no,owner_name,mobile_no,status").order("flat_no");
+
+ if(error){msg.textContent="Error: "+error.message;return;}
+ if(!data||data.length===0){msg.textContent="कोई Flat नहीं मिला।";return;}
+
+ const floors=[
+  {name:"1st Floor",start:1,end:24},
+  {name:"2nd Floor",start:25,end:48},
+  {name:"3rd Floor",start:49,end:72},
+  {name:"4th Floor",start:73,end:96},
+  {name:"5th Floor",start:97,end:120},
+  {name:"6th Floor",start:121,end:144}
+];
+
+ floors.forEach(floor=>{
+  const heading=document.createElement("h3");
+  heading.className="floor-title";
+  heading.textContent=floor.name+" — Flat "+floor.start+" to "+floor.end;
+  container.appendChild(heading);
+
+  const wrap=document.createElement("div");
+  wrap.className="tablewrap";
+  const table=document.createElement("table");
+  const thead=document.createElement("thead");
+  thead.innerHTML="<tr><th>Flat No.</th><th>Owner Name</th><th>Mobile Number</th><th>Status</th><th>Action</th></tr>";
+  table.appendChild(thead);
+  const tbody=document.createElement("tbody");
+
+  for(let no=floor.start;no<=floor.end;no++){
+   const displayNo=Math.floor((no-1)/24+1)*100+((no-1)%24+1);
+const flat=data.find(item=>item.flat_no==="B2-"+String(no).padStart(3,"0") || String(item.flat_no)===String(displayNo));
+   
+  if(!flat) {
+  msg.textContent = "Database में Flat " + no + " नहीं मिला।";
+  continue;
+}
+
+const tr=document.createElement("tr");
+function cell(el){
+  const td=document.createElement("td");
+  td.appendChild(el);
+  tr.appendChild(td);
+}
+
+const flatNo=document.createElement("strong");
+const displayFlatNo=displayNo;
+flatNo.textContent=displayFlatNo;
+cell(flatNo);
+
+   const owner=document.createElement("input");
+   owner.placeholder="Owner Name";
+   owner.value=flat.owner_name||"";
+   cell(owner);
+
+   const mobile=document.createElement("input");
+   mobile.type="tel";
+   mobile.placeholder="Mobile Number";
+   mobile.maxLength=15;
+   mobile.value=flat.mobile_no||"";
+   cell(mobile);
+
+   const status=document.createElement("select");
+   ["active","inactive"].forEach(value=>{
+    const option=document.createElement("option");
+    option.value=value;
+    option.textContent=value==="active"?"Active":"Inactive";
+    status.appendChild(option);
+   });
+   status.value=flat.status==="inactive"?"inactive":"active";
+   cell(status);
+
+   const save=document.createElement("button");
+   save.className="save";
+   save.textContent="Save";
+   
+
+save.onclick=async()=>{
+ const row=save.closest("tr");
+ const inputs=row.querySelectorAll("input,select");
+ const flatNo=flat.flat_no;
+
+ const ownerName=inputs[0].value.trim();
+ const mobileNo=inputs[1].value.trim();
+ const flatStatus=inputs[2].value;
+
+ save.disabled=true;
+ save.textContent="Saving...";
+ msg.textContent="";
+
+ try {
+  const {data,error}=await db.from("flats").update({
+   owner_name:ownerName,
+   mobile_no:mobileNo,
+   status:flatStatus
+  }).eq("flat_no",flat.flat_no).select();
+
+  if(error){
+   msg.style.color="#b42318";
+   msg.textContent="Save Error: "+error.message;
+  }else if(!data || data.length===0){
+   msg.style.color="#b42318";
+   msg.textContent="Flat record नहीं मिला।";
+  }else{
+   msg.style.color="green";
+   msg.textContent="Flat "+flatNo+" की जानकारी Save हो गई।";
+  }
+ }catch(error){
+  msg.style.color="#b42318";
+  msg.textContent="Error: "+error.message;
+ }finally{
+  save.disabled=false;
+  save.textContent="Save";
+ }
+};
+
+
+   cell(save);
+   tbody.appendChild(tr);
+  }
+  table.appendChild(tbody);
+  wrap.appendChild(table);
+  container.appendChild(wrap);
+ });
+
+ msg.style.color="green";
+ msg.textContent="कुल "+data.length+" Flats लोड हुए।";
+}
+function openBilling(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="block";
+ loadBilling();
+}
+
+async function loadBilling(){
+ const month=document.getElementById("billingMonth").value;
+ const msg=document.getElementById("billingMessage");
+ const container=document.getElementById("billingContainer");
+
+ msg.style.color="#333";
+ msg.textContent="Bills लोड हो रहे हैं...";
+ container.replaceChildren();
+
+ try{
+  const {data:bills,error}=await db
+   .from("society_monthly_charges")
+   .select("flat_no,charge_type,charge_month,charge_amount")
+   .eq("charge_month",month)
+   .order("flat_no");
+
+  if(error) throw error;
+      
+  
+  const {data:payments,error:payError}=await db
+   .from("society_payments")
+   .select("flat_no,charge_type,charge_month,amount")
+   .eq("charge_month",month);
+
+  if(payError) throw payError;
+
+  if(!bills || bills.length===0){
+   msg.textContent="इस महीने के Bills नहीं मिले।";
+   return;
+  }
+
+  const paidMap={};
+
+  (payments||[]).forEach(p=>{
+   const key=p.flat_no+"_"+p.charge_type;
+   paidMap[key]=(paidMap[key]||0)+Number(p.amount||0);
+  });
+
+  const table=document.createElement("table");
+  const thead=document.createElement("thead");
+  thead.innerHTML="<tr><th>Flat No.</th><th>Charge Type</th><th>Bill Amount</th><th>Paid</th><th>Balance</th></tr>";
+  table.appendChild(thead);
+
+  const tbody=document.createElement("tbody");
+  let totalBill=0,totalPaid=0,totalBalance=0;
+
+  bills.forEach(b=>{
+   const key=b.flat_no+"_"+b.charge_type;
+   const amount=Number(b.charge_amount||0);
+   const paid=paidMap[key]||0;
+   const balance=Math.max(0,amount-paid);
+
+   totalBill+=amount;
+   totalPaid+=paid;
+   totalBalance+=balance;
+
+   const tr=document.createElement("tr");
+
+   [
+    b.flat_no,
+    b.charge_type==="maintenance"?"Maintenance":"Water",
+    "₹"+amount.toFixed(2),
+    "₹"+paid.toFixed(2),
+    "₹"+balance.toFixed(2)
+   ].forEach(value=>{
+    const td=document.createElement("td");
+    td.textContent=value;
+    tr.appendChild(td);
+   });
+
+   tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  container.appendChild(table);
+
+  msg.style.color="green";
+  msg.textContent=
+   "कुल Bills: "+bills.length+
+   " | कुल बिल: ₹"+totalBill.toFixed(2)+
+   " | जमा: ₹"+totalPaid.toFixed(2)+
+   " | बाकी: ₹"+totalBalance.toFixed(2);
+
+ }catch(error){
+  msg.style.color="#b42318";
+  msg.textContent="Error: "+error.message;
+ }
+}
+
+async function openPayment(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="block";
+
+ const flatSelect=document.getElementById("paymentFlat");
+ const msg=document.getElementById("paymentMessage");
+
+ flatSelect.replaceChildren();
+ msg.textContent="Flats लोड हो रहे हैं...";
+
+ const month=document.getElementById("paymentMonth").value;
+ const type=document.getElementById("paymentType").value;
+
+ const {data,error}=await db
+  .from("society_monthly_charges")
+  .select("flat_no")
+  .eq("charge_month",month)
+  .eq("charge_type",type)
+  .order("flat_no");
+
+ if(error){
+  msg.textContent="Error: "+error.message;
+  return;
+ }
+
+ const flats=[...new Set((data||[]).map(x=>x.flat_no))];
+
+ flats.forEach(no=>{
+  const option=document.createElement("option");
+  option.value=no;
+  option.textContent="Flat "+no;
+  flatSelect.appendChild(option);
+ });
+
+ msg.style.color="green";
+ msg.textContent=flats.length+" Flats लोड हुए।";
+
+ document.getElementById("paymentDate").value=
+  new Date().toISOString().slice(0,10);
+}
+
+async function savePayment(){
+ const msg=document.getElementById("paymentMessage");
+ const flat=document.getElementById("paymentFlat").value;
+ const type=document.getElementById("paymentType").value;
+ const month=document.getElementById("paymentMonth").value;
+ const amount=Number(document.getElementById("paymentAmount").value);
+ const mode=document.getElementById("paymentMode").value;
+ const date=document.getElementById("paymentDate").value;
+
+ if(!flat || !amount || amount<=0 || !date){
+  msg.style.color="#b42318";
+  msg.textContent="सभी जानकारी सही-सही भरें।";
+  return;
+ }
+
+ const button=document.querySelector("#paymentSection button");
+ button.disabled=true;
+ button.textContent="Saving...";
+ msg.textContent="Payment Save हो रही है...";
+
+ try{
+  const {data:flatData,error:flatError}=await db
+   .from("flats")
+   .select("owner_name")
+   .eq("flat_no",flat)
+   .single();
+
+  if(flatError) throw flatError;
+
+  const {data:payment,error}=await db
+   .from("society_payments")
+   .insert({
+    flat_no:flat,
+    charge_type:type,
+    charge_month:month,
+    amount:amount,
+    payment_mode:mode,
+    payment_date:date
+   })
+   .select()
+   .single();
+
+  if(error) throw error;
+
+  document.getElementById("receiptNumber").textContent="Receipt No.: "+payment.receipt_no;
+  alert("Receipt Data Set: "+payment.receipt_no);
+  document.getElementById("receiptNo").value=payment.receipt_no;
+  document.getElementById("receiptFlat").textContent="Flat Number: "+flat;
+  document.getElementById("receiptOwner").textContent="Owner Name: "+(flatData.owner_name||"");
+  document.getElementById("receiptType").textContent="Charge Type: "+(type==="maintenance"?"Maintenance":"Water");
+  document.getElementById("receiptMonth").textContent="Month: "+new Date(month+"T00:00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+  document.getElementById("receiptAmount").textContent="Amount Paid: ₹"+amount.toFixed(2);
+  document.getElementById("receiptDate").textContent="Payment Date: "+date;
+  document.getElementById("receiptMode").textContent="Payment Mode: "+mode;
+
+  document.getElementById("receiptBox").style.display="block";
+  msg.style.color="green";
+  msg.textContent="Payment Save हो गई और Receipt तैयार है।";
+
+ }catch(error){
+  msg.style.color="#b42318";
+  msg.textContent="Payment Error: "+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="Save Payment";
+ }
+}
+
+
+
+ 
+
+async function sendReceiptWhatsApp(){
+ const receipt=document.getElementById("receiptContent");
+ const receiptNo=document.getElementById("receiptNo").value;
+
+ if(!receiptNo){
+  alert("पहले Payment Save करें।");
+  return;
+ }
+
+ if(typeof html2pdf==="undefined"){
+  alert("PDF Library लोड नहीं हुई।");
+  return;
+ }
+
+ try{
+  const pdfBlob=await html2pdf().set({
+   margin:10,
+   filename:receiptNo+".pdf",
+   image:{type:"jpeg",quality:0.98},
+   html2canvas:{scale:2},
+   jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
+  }).from(receipt).outputPdf("blob");
+
+  const pdfFile=new File(
+   [pdfBlob],
+   receiptNo+".pdf",
+   {type:"application/pdf"}
+  );
+
+  if(navigator.canShare && navigator.canShare({files:[pdfFile]})){
+   await navigator.share({
+    files:[pdfFile],
+    title:"Golden B2 Society Payment Receipt",
+    text:"Payment Receipt - "+receiptNo
+   });
+  }else{
+   await html2pdf().from(receipt).save();
+   window.open("https://wa.me/?text="+encodeURIComponent(
+    "Golden B2 Society Payment Receipt: "+receiptNo+
+    ". कृपया डाउनलोड की गई PDF WhatsApp पर attach करें।"
+   ),"_blank");
+   alert("PDF डाउनलोड हो गई है। WhatsApp में इसे Attach करें।");
+  }
+ }catch(error){
+  alert("WhatsApp Share Error: "+error.message);
+ }
+}
+
+ async function loadPaymentHistory(){
+ const section=document.getElementById("historySection");
+ const msg=document.getElementById("historyMessage");
+ const container=document.getElementById("historyContainer");
+ const month=document.getElementById("historyMonth").value;
+
+ section.style.display="block";
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="none";
+
+ msg.style.color="#333";
+ msg.textContent="Payment रिकॉर्ड लोड हो रहे हैं...";
+ container.replaceChildren();
+
+ try{
+  const {data,error}=await db
+   .from("society_payments")
+   .select("id,flat_no,charge_type,charge_month,amount,payment_mode,payment_date,receipt_no")
+   .eq("charge_month",month)
+   .order("payment_date",{ascending:false});
+
+  if(error) throw error;
+    const { data: { user } } = await db.auth.getUser();
+  const isAdmin = user && user.id === "c77dd903-a4cc-4f44-8c33-cc257f4e6983";
+
+  const table=document.createElement("table");
+  const thead=document.createElement("thead");
+  thead.innerHTML="<tr><th>Receipt No.</th><th>Flat No.</th><th>Charge</th><th>Amount</th><th>Mode</th><th>Date</th><th>Action</th></tr>";
+  table.appendChild(thead);
+
+  const tbody=document.createElement("tbody");
+  let total=0;
+
+  (data||[]).forEach(p=>{
+      const paymentId=p.id;
+   total+=Number(p.amount||0);
+
+   const tr=document.createElement("tr");
+   [
+    p.receipt_no,
+    p.flat_no,
+    p.charge_type==="maintenance"?"Maintenance":"Water",
+    "₹"+Number(p.amount).toFixed(2),
+    p.payment_mode,
+    p.payment_date
+   ].forEach(value=>{
+    const td=document.createElement("td");
+    td.textContent=value||"";
+    tr.appendChild(td);
+   });
+   const actionTd=document.createElement("td");
+    
+
+   if(isAdmin){
+    const deleteBtn=document.createElement("button");
+
+    deleteBtn.textContent="Delete";
+    deleteBtn.style.background="#dc2626";
+    deleteBtn.style.color="white";
+
+    deleteBtn.onclick=()=>deleteSocietyPayment(paymentId);
+
+    actionTd.appendChild(deleteBtn);
+   }
+
+   tr.appendChild(actionTd);
+
+  
+   tr.appendChild(actionTd);
+   tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  container.appendChild(table);
+
+  msg.style.color="green";
+  msg.textContent="कुल Payments: "+(data||[]).length+
+   " | कुल जमा राशि: ₹"+total.toFixed(2);
+
+ }catch(error){
+  msg.style.color="#b42318";
+  msg.textContent="Error: "+error.message;
+ }
+}
+ async function deleteSocietyPayment(paymentId){
+
+ if(!confirm("क्या आप यह Payment हमेशा के लिए Delete करना चाहते हैं?")){
+  return;
+ }
+
+ try{
+  const {data,error}=await db
+   .from("society_payments")
+   .delete()
+   .eq("id",paymentId)
+   .select("id");
+
+  if(error) throw error;
+
+  if(!data || data.length===0){
+   alert("Payment Delete नहीं हुई। Permission या ID जाँचें।");
+   return;
+  }
+
+  alert("Payment सफलतापूर्वक Delete हो गई।");
+  await loadPaymentHistory();
+
+ }catch(error){
+  alert("Delete Error: "+error.message);
+ }
+}
+ function openExpenses(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="none";
+ document.getElementById("historySection").style.display="none";
+ document.getElementById("expensesSection").style.display="block";
+ document.getElementById("expenseDate").value =
+ new Date().toISOString().slice(0,10);
+ loadExpenseHistory();
+}
+async function saveExpense(){
+ const msg=document.getElementById("expenseMessage");
+ const date=document.getElementById("expenseDate").value;
+ const description=document.getElementById("expenseDescription").value.trim();
+ const category=document.getElementById("expenseCategory").value;
+ const amount=Number(document.getElementById("expenseAmount").value);
+
+ if(!date || !description || !category || !amount || amount<=0){
+  msg.style.color="red";
+  msg.textContent="कृपया सभी जानकारी सही भरें।";
+  return;
+ }
+
+ const button=document.querySelector("#expensesSection button");
+ button.disabled=true;
+ button.textContent="Saving...";
+
+ try{
+  const {error}=await db.from("society_expenses").insert({
+   expense_date:date,
+   description:description,
+   expense_category:category,
+   amount:amount
+  });
+
+  if(error) throw error;
+
+  msg.style.color="green";
+  msg.textContent="खर्च सफलतापूर्वक सेव हो गया।";
+
+  document.getElementById("expenseDescription").value="";
+  document.getElementById("expenseCategory").value="";
+  document.getElementById("expenseAmount").value="";
+  await loadExpenseHistory();
+
+ }catch(error){
+  msg.style.color="red";
+  msg.textContent="Save Error: "+error.message;
+ }finally{
+  button.disabled=false;
   button.textContent="Save Expense – खर्च सेव करें";
  }
 }
  async function loadExpenseHistory(){
-
-async function loadExpenseHistory(){
  const box=document.getElementById("expenseHistory");
  const totalBox=document.getElementById("expenseTotal");
 
@@ -66,7 +3264,7 @@ async function loadExpenseHistory(){
   <td>${item.description}</td>
   <td>${item.expense_category}</td>
   <td>₹${Number(item.amount).toFixed(2)}</td>
-  <td><button onclick="deleteExpense('${item.id}')">Delete</button></td>
+  <td><button type="button" onclick="deleteExpense('${item.id}')">Delete – हटाएँ</button></td>
   </tr>`;
  });
 
@@ -75,34 +3273,537 @@ async function loadExpenseHistory(){
  totalBox.textContent="कुल खर्च: ₹"+total.toFixed(2);
 }
 
-}
 async function deleteExpense(expenseId){
  if(!confirm("क्या आप यह खर्च हमेशा के लिए Delete करना चाहते हैं?")){
   return;
  }
+
  try{
   const {data,error}=await db
    .from("society_expenses")
    .delete()
    .eq("id",expenseId)
    .select("id");
+
   if(error) throw error;
+
   if(!data || data.length===0){
-   alert("खर्च Delete नहीं हुआ। Supabase Permission जाँचें।");
+   alert("खर्च Delete नहीं हुआ। Permission या ID जाँचें।");
    return;
   }
+
   alert("खर्च सफलतापूर्वक Delete हो गया।");
   await loadExpenseHistory();
+
  }catch(error){
   alert("Delete Error: "+error.message);
  }
 }
- let total=0;
- let html=`<table border="1" cellpadding="8">
- <thead><tr>
-0 commit comments
-Comments
-0
- (0)
-Comment
-You're not receiving notifications from this thread.
+
+ function openMonthlySummary(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="none";
+ document.getElementById("historySection").style.display="none";
+ document.getElementById("expensesSection").style.display="none";
+  
+ document.getElementById("monthlySummarySection").style.display="block";
+
+ loadMonthlySummary();
+}
+
+async function loadMonthlySummary(){
+ const msg=document.getElementById("monthlySummaryMessage");
+ const result=document.getElementById("monthlySummaryResult");
+
+ const year=Number(document.getElementById("summaryYear").value);
+ const month=document.getElementById("summaryMonth").value;
+
+ const actualYear=Number(month)>=4 ? year : year+1;
+ const chargeMonth=actualYear+"-"+month+"-01";
+ const startDate=chargeMonth;
+const endDate=Number(month)===12 ? (actualYear+1)+"-01-01" : actualYear+"-"+String(Number(month)+1).padStart(2,"0")+"-01";
+
+ msg.textContent="हिसाब लोड हो रहा है...";
+ result.innerHTML="";
+
+ try{
+  const fetchAll = async (table, columns, dateColumn) => {
+ let all = [];
+ let from = 0;
+
+ while(true){
+  const {data,error} = await db
+   .from(table)
+   .select(columns)
+   .gte(dateColumn,startDate)
+   .lt(dateColumn,endDate)
+   .range(from,from+999);
+
+  if(error) throw error;
+
+  all = all.concat(data || []);
+
+  if(!data || data.length < 1000) break;
+
+  from += 1000;
+ }
+
+ return all;
+};
+
+const [bills,payments,expenses] = await Promise.all([
+ fetchAll("society_monthly_charges","charge_type,charge_amount","charge_month")
+  .then(data=>({data,error:null})),
+
+ fetchAll("society_payments","charge_type,amount","charge_month")
+  .then(data=>({data,error:null})),
+
+ fetchAll("society_expenses","amount","expense_date")
+  .then(data=>({data,error:null}))
+]);
+
+if(bills.error) throw bills.error;
+if(payments.error) throw payments.error;
+if(expenses.error) throw expenses.error;
+
+  const total=(items,field,type)=>{
+   return items
+    .filter(x=>x.charge_type===type)
+    .reduce((sum,x)=>sum+Number(x[field]||0),0);
+  };
+
+  const maintenanceDue=total(bills.data,"charge_amount","maintenance");
+  const waterDue=total(bills.data,"charge_amount","water");
+
+  const maintenancePaid=total(payments.data,"amount","maintenance");
+  const waterPaid=total(payments.data,"amount","water");
+
+  const totalExpenses=expenses.data.reduce(
+   (sum,x)=>sum+Number(x.amount||0),0
+  );
+
+  const totalDue=maintenanceDue+waterDue;
+  const totalPaid=maintenancePaid+waterPaid;
+  const balance=totalDue-totalPaid;
+  result.innerHTML=`
+   <h3>${chargeMonth} का हिसाब</h3>
+   <table border="1" cellpadding="8">
+    <tr><th>विवरण</th><th>बिल राशि</th><th>जमा राशि</th><th>बकाया</th></tr>
+    <tr>
+     <td>Maintenance</td>
+     <td>₹${maintenanceDue.toFixed(2)}</td>
+     <td>₹${maintenancePaid.toFixed(2)}</td>
+     <td>₹${(maintenanceDue-maintenancePaid).toFixed(2)}</td>
+    </tr>
+    <tr>
+     <td>Water</td>
+     <td>₹${waterDue.toFixed(2)}</td>
+     <td>₹${waterPaid.toFixed(2)}</td>
+     <td>₹${(waterDue-waterPaid).toFixed(2)}</td>
+    </tr>
+   </table>
+
+   <h3>कुल बिल: ₹${totalDue.toFixed(2)}</h3>
+   <h3>कुल जमा: ₹${totalPaid.toFixed(2)}</h3>
+   <h3>कुल बकाया: ₹${balance.toFixed(2)}</h3>
+   <h3>कुल खर्च: ₹${totalExpenses.toFixed(2)}</h3>
+   <h3>जमा राशि में से खर्च घटाने पर: ₹${(totalPaid-totalExpenses).toFixed(2)}</h3>
+  `;
+
+  msg.textContent="Monthly Summary तैयार है।";
+
+ }catch(error){
+  msg.textContent="Error: "+error.message;
+ }
+}
+ function openFinalSummary(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="none";
+ document.getElementById("historySection").style.display="none";
+ document.getElementById("expensesSection").style.display="none";
+ document.getElementById("monthlySummarySection").style.display="none";
+ document.getElementById("finalSummarySection").style.display="block";
+
+ loadFinalSummary();
+}
+function openFlatYearlySummary(){
+ document.getElementById("flatSection").style.display="none";
+ document.getElementById("billingSection").style.display="none";
+ document.getElementById("paymentSection").style.display="none";
+ document.getElementById("historySection").style.display="none";
+ document.getElementById("expensesSection").style.display="none";
+ document.getElementById("monthlySummarySection").style.display="none";
+ document.getElementById("finalSummarySection").style.display="none";
+ document.getElementById("flatYearlySummarySection").style.display="block";
+
+ loadFlatYearlySummary();
+}
+ async function loadFlatYearlySummary(){
+ const msg=document.getElementById("flatYearlySummaryMessage");
+ const result=document.getElementById("flatYearlySummaryResult");
+
+ const year=Number(document.getElementById("flatYearlySummaryYear").value);
+ const startDate=year+"-04-01";
+ const endDate=(year+1)+"-04-01";
+
+ msg.textContent="फ्लैट का हिसाब लोड हो रहा है...";
+ result.innerHTML="";
+
+ try{
+  async function fetchAll(table,columns,dateColumn){
+   let all=[];
+   let from=0;
+
+   while(true){
+    const {data,error}=await db.from(table)
+     .select(columns)
+     .gte(dateColumn,startDate)
+     .lt(dateColumn,endDate)
+     .range(from,from+999);
+
+    if(error) throw error;
+    all=all.concat(data||[]);
+    if(!data || data.length<1000) break;
+    from+=1000;
+   }
+   return all;
+  }
+
+  const [flats,bills,payments]=await Promise.all([
+   db.from("flats").select("flat_no,owner_name,mobile_no,status").order("flat_no"),
+   fetchAll("society_monthly_charges","flat_no,charge_type,charge_amount","charge_month"),
+   fetchAll("society_payments","flat_no,charge_type,amount","charge_month")
+  ]);
+
+  if(flats.error) throw flats.error;
+
+  let rows="";
+let grandMaintenance=0;
+let grandWater=0;
+let grandBill=0;
+let grandPaid=0;
+let grandDue=0;
+flats.data.forEach(flat=>{
+  const isActive = flat.status === "active";
+   const flatBills=isActive
+    ? bills.filter(x=>x.flat_no===flat.flat_no)
+    : [];
+   const flatPayments=isActive
+    ? payments.filter(x=>x.flat_no===flat.flat_no)
+    : [];
+
+   const maintenanceBill=flatBills
+    .filter(x=>x.charge_type==="maintenance")
+    .reduce((s,x)=>s+Number(x.charge_amount||0),0);
+
+   const waterBill=flatBills
+    .filter(x=>x.charge_type==="water")
+    .reduce((s,x)=>s+Number(x.charge_amount||0),0);
+
+   const maintenancePaid=flatPayments
+    .filter(x=>x.charge_type==="maintenance")
+    .reduce((s,x)=>s+Number(x.amount||0),0);
+
+   const waterPaid=flatPayments
+    .filter(x=>x.charge_type==="water")
+    .reduce((s,x)=>s+Number(x.amount||0),0);
+
+   const totalBill=maintenanceBill+waterBill;
+   const totalPaid=maintenancePaid+waterPaid;
+   const balance=totalBill-totalPaid;
+
+   grandMaintenance+=maintenanceBill;
+grandWater+=waterBill;
+grandBill+=totalBill;
+grandPaid+=totalPaid;
+grandDue+=balance;
+
+   rows+=`<tr>
+    <td>${flat.flat_no}</td>
+    <td>${flat.owner_name||""}</td>
+    <td>₹${maintenanceBill.toFixed(2)}</td>
+    <td>₹${waterBill.toFixed(2)}</td>
+    <td>₹${totalBill.toFixed(2)}</td>
+    <td>₹${totalPaid.toFixed(2)}</td>
+    <td>₹${balance.toFixed(2)}</td>
+    <td>
+     <button onclick="downloadFlatPDF('${flat.flat_no}')">PDF</button>
+     <button onclick="shareFlatWhatsApp('${flat.flat_no}')">WhatsApp</button>
+    </td>
+      </tr>`;
+  });
+
+  result.innerHTML=`
+   <h3>Financial Year ${year}-${String(year+1).slice(-2)}</h3>
+   <table border="1" cellpadding="6">
+    <tr>
+     <th>Flat No.</th><th>Owner Name</th>
+     <th>Maintenance</th><th>Water</th>
+     <th>कुल बिल</th><th>जमा</th><th>बकाया</th><th>Action</th>
+    </tr>
+    ${rows}
+    <tr>
+     <th colspan="2">कुल</th>
+<th>₹${grandMaintenance.toFixed(2)}</th>
+<th>₹${grandWater.toFixed(2)}</th>
+<th>₹${grandBill.toFixed(2)}</th>
+<th>₹${grandPaid.toFixed(2)}</th>
+<th>₹${grandDue.toFixed(2)}</th>
+<th></th>
+</tr>
+</table>`;
+
+  msg.textContent="Flat-wise Yearly Summary तैयार है।";
+
+ }catch(error){
+  msg.textContent="Error: "+error.message;
+ }
+}
+async function loadFinalSummary(){
+ const msg=document.getElementById("finalSummaryMessage");
+ const result=document.getElementById("finalSummaryResult");
+
+ const year=Number(document.getElementById("finalSummaryYear").value);
+ const startDate=year+"-04-01";
+ const endDate=(year+1)+"-04-01";
+
+ msg.textContent="पूरे साल का हिसाब लोड हो रहा है...";
+ result.innerHTML="";
+
+ try{
+  async function fetchAll(table, columns, dateColumn){
+   let all=[];
+   let from=0;
+
+   while(true){
+    const {data,error}=await db
+     .from(table)
+     .select(columns)
+     .gte(dateColumn,startDate)
+     .lt(dateColumn,endDate)
+     .range(from,from+999);
+
+    if(error) throw error;
+
+    all=all.concat(data||[]);
+
+    if(!data || data.length<1000) break;
+    from+=1000;
+   }
+
+   return all;
+  }
+
+  const [bills,payments,expenses]=await Promise.all([
+   fetchAll("society_monthly_charges","charge_type,charge_amount","charge_month"),
+   fetchAll("society_payments","charge_type,amount","charge_month"),
+   fetchAll("society_expenses","amount","expense_date")
+  ]);
+
+  const sum=(items,field,type)=>{
+   return items
+    .filter(x=>!type || x.charge_type===type)
+    .reduce((total,x)=>total+Number(x[field]||0),0);
+  };
+
+  const maintenanceBill=sum(bills,"charge_amount","maintenance");
+  const waterBill=sum(bills,"charge_amount","water");
+  const maintenancePaid=sum(payments,"amount","maintenance");
+  const waterPaid=sum(payments,"amount","water");
+
+  const totalBill=maintenanceBill+waterBill;
+  const totalPaid=maintenancePaid+waterPaid;
+  const totalDue=totalBill-totalPaid;
+  const totalExpense=sum(expenses,"amount");
+
+  result.innerHTML=`
+   <h3>Financial Year ${year}-${String(year+1).slice(-2)}</h3>
+   <table border="1" cellpadding="8">
+    <tr><th>विवरण</th><th>बिल राशि</th><th>जमा राशि</th><th>बकाया</th></tr>
+    <tr>
+     <td>Maintenance</td>
+     <td>₹${maintenanceBill.toFixed(2)}</td>
+     <td>₹${maintenancePaid.toFixed(2)}</td>
+     <td>₹${(maintenanceBill-maintenancePaid).toFixed(2)}</td>
+    </tr>
+    <tr>
+     <td>Water</td>
+     <td>₹${waterBill.toFixed(2)}</td>
+     <td>₹${waterPaid.toFixed(2)}</td>
+     <td>₹${(waterBill-waterPaid).toFixed(2)}</td>
+    </tr>
+   </table>
+
+   <h3>कुल सालाना बिल: ₹${totalBill.toFixed(2)}</h3>
+   <h3>कुल जमा राशि: ₹${totalPaid.toFixed(2)}</h3>
+   <h3>कुल बकाया: ₹${totalDue.toFixed(2)}</h3>
+   <h3>पूरे साल का खर्च: ₹${totalExpense.toFixed(2)}</h3>
+   <h3>जमा राशि - खर्च: ₹${(totalPaid-totalExpense).toFixed(2)}</h3>
+  `;
+
+  msg.textContent="Final Summary तैयार है।";
+
+ }catch(error){
+  msg.textContent="Error: "+error.message;
+ }
+}
+ async function downloadFlatPDF(flatNo){
+ const printWindow=window.open("","_blank");
+ if(!printWindow){
+  alert("Popup Allow करें।");
+  return;
+ }
+
+ try{
+  const year=Number(document.getElementById("flatYearlySummaryYear").value);
+  const startDate=year+"-04-01";
+  const endDate=(year+1)+"-04-01";
+
+  const [flatResult,billResult,paymentResult]=await Promise.all([
+   db.from("flats").select("flat_no,owner_name").eq("flat_no",flatNo).single(),
+   db.from("society_monthly_charges")
+    .select("charge_type,charge_amount")
+    .eq("flat_no",flatNo)
+    .gte("charge_month",startDate).lt("charge_month",endDate),
+   db.from("society_payments")
+    .select("charge_type,amount")
+    .eq("flat_no",flatNo)
+    .gte("charge_month",startDate).lt("charge_month",endDate)
+  ]);
+
+  if(flatResult.error) throw flatResult.error;
+  if(billResult.error) throw billResult.error;
+  if(paymentResult.error) throw paymentResult.error;
+
+  const total=(arr,type,field)=>arr
+   .filter(x=>x.charge_type===type)
+   .reduce((s,x)=>s+Number(x[field]||0),0);
+
+  const mb=total(billResult.data,"maintenance","charge_amount");
+  const wb=total(billResult.data,"water","charge_amount");
+  const mp=total(paymentResult.data,"maintenance","amount");
+  const wp=total(paymentResult.data,"water","amount");
+  const bill=mb+wb;
+  const paid=mp+wp;
+
+  printWindow.document.write(`
+   <html><head><title>Flat ${flatNo} Yearly Statement</title></head>
+   <body style="font-family:Arial;padding:25px">
+    <h2>Golden B2 Society</h2>
+    <h3>Flat-wise Yearly Statement</h3>
+    <p>Financial Year: ${year}-${year+1}</p>
+    <p>Flat No: ${flatNo}</p>
+    <p>Owner Name: ${flatResult.data.owner_name||""}</p>
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+     <tr><th>Charge</th><th>Bill</th><th>Paid</th><th>Balance</th></tr>
+     <tr><td>Maintenance</td><td>₹${mb.toFixed(2)}</td><td>₹${mp.toFixed(2)}</td><td>₹${(mb-mp).toFixed(2)}</td></tr>
+     <tr><td>Water</td><td>₹${wb.toFixed(2)}</td><td>₹${wp.toFixed(2)}</td><td>₹${(wb-wp).toFixed(2)}</td></tr>
+     <tr><th>Total</th><th>₹${bill.toFixed(2)}</th><th>₹${paid.toFixed(2)}</th><th>₹${(bill-paid).toFixed(2)}</th></tr>
+    </table>
+    <script>window.onload=function(){window.print();};<\/script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script>
+   </body></html>
+  `);
+  printWindow.document.close();
+
+ }catch(error){
+  printWindow.close();
+  alert("PDF Error: "+error.message);
+ }
+}
+ async function shareFlatWhatsApp(flatNo){
+ const year=Number(document.getElementById("flatYearlySummaryYear").value);
+ const startDate=year+"-04-01";
+ const endDate=(year+1)+"-04-01";
+
+ try{
+  const [flatResult,billResult,paymentResult]=await Promise.all([
+   db.from("flats").select("flat_no,owner_name,mobile_no").eq("flat_no",flatNo).single(),
+   db.from("society_monthly_charges")
+    .select("charge_type,charge_amount")
+    .eq("flat_no",flatNo)
+    .gte("charge_month",startDate).lt("charge_month",endDate),
+   db.from("society_payments")
+    .select("charge_type,amount")
+    .eq("flat_no",flatNo)
+    .gte("charge_month",startDate).lt("charge_month",endDate)
+  ]);
+
+  if(flatResult.error) throw flatResult.error;
+  if(billResult.error) throw billResult.error;
+  if(paymentResult.error) throw paymentResult.error;
+
+  const total=(arr,type,field)=>arr
+   .filter(x=>x.charge_type===type)
+   .reduce((s,x)=>s+Number(x[field]||0),0);
+
+  const mb=total(billResult.data,"maintenance","charge_amount");
+  const wb=total(billResult.data,"water","charge_amount");
+  const mp=total(paymentResult.data,"maintenance","amount");
+  const wp=total(paymentResult.data,"water","amount");
+
+  const message=
+`*Golden B2 Society*
+*Yearly Statement ${year}-${year+1}*
+
+Flat No: ${flatNo}
+Owner: ${flatResult.data.owner_name||""}
+
+Maintenance Bill: ₹${mb.toFixed(2)}
+Maintenance Paid: ₹${mp.toFixed(2)}
+Maintenance Due: ₹${(mb-mp).toFixed(2)}
+
+Water Bill: ₹${wb.toFixed(2)}
+Water Paid: ₹${wp.toFixed(2)}
+Water Due: ₹${(wb-wp).toFixed(2)}
+
+Total Bill: ₹${(mb+wb).toFixed(2)}
+Total Paid: ₹${(mp+wp).toFixed(2)}
+Total Due: ₹${(mb+wb-mp-wp).toFixed(2)}`;
+
+  let phone=String(flatResult.data.mobile_no||"").replace(/\D/g,"");
+
+if(phone.length===10){
+ phone="91"+phone;
+}
+
+if(!phone){
+ alert("इस Flat का Mobile Number उपलब्ध नहीं है।");
+ return;
+}
+
+window.open(
+ "https://wa.me/"+phone+"?text="+encodeURIComponent(message),
+ "_blank"
+);
+
+ }catch(error){
+  alert("WhatsApp Error: "+error.message);
+ }
+}
+async function logoutUser(){
+ await db.auth.signOut();
+
+ document.getElementById("dashboard").style.display="none";
+ document.getElementById("login").style.display="block";
+ document.getElementById("resetBox").style.display="none";
+
+ document.getElementById("message").textContent="";
+}
+
+(async()=>{
+ const {data}=await db.auth.getSession();
+
+ if(data.session){
+   showDashboard(data.session.user);
+ }else{
+   document.getElementById("dashboard").style.display="none";
+   document.getElementById("login").style.display="block";
+   document.getElementById("resetBox").style.display="none";
+ }
+})();
+</script>
+</body>
+</html>
